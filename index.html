@@ -8,7 +8,7 @@
   <!-- Tải Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts hỗ trợ tiếng Việt đẹp mắt: Playfair Display (Serif) & Be Vietnam Pro (Sans-serif) -->
+  <!-- Google Fonts hỗ trợ tiếng Việt đẹp mắt -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -19,15 +19,16 @@
   <style>
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
-      color: #2d3154;
+      color: #2f3e38;
       min-height: 100vh;
       overflow-x: hidden;
+      /* Nền trời Cam đào - Xanh lục pastel dịu mắt */
       background:
-        radial-gradient(circle at 12% 18%, rgba(186, 230, 253, 0.85) 0%, transparent 45%),
-        radial-gradient(circle at 88% 12%, rgba(221, 214, 254, 0.85) 0%, transparent 48%),
-        radial-gradient(circle at 80% 85%, rgba(245, 208, 254, 0.72) 0%, transparent 45%),
-        radial-gradient(circle at 18% 82%, rgba(196, 224, 255, 0.8) 0%, transparent 45%),
-        linear-gradient(135deg, #eef6ff 0%, #f5f3ff 50%, #fdf4ff 100%);
+        radial-gradient(circle at 12% 18%, rgba(254, 215, 170, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(167, 243, 208, 0.85) 0%, transparent 48%),
+        radial-gradient(circle at 80% 85%, rgba(253, 230, 138, 0.68) 0%, transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(187, 247, 208, 0.78) 0%, transparent 45%),
+        linear-gradient(135deg, #fff7ed 0%, #f0fdf4 52%, #fefce8 100%);
       background-attachment: fixed;
     }
 
@@ -36,27 +37,27 @@
     }
 
     .glass-shell {
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 20px 50px rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(234, 88, 12, 0.08), 0 8px 25px rgba(16, 185, 129, 0.08);
     }
 
     .glass-sidebar {
-      background: linear-gradient(180deg, rgba(224, 242, 254, 0.72) 0%, rgba(237, 233, 254, 0.68) 100%);
-      border-right: 1px solid rgba(255, 255, 255, 0.8);
+      background: linear-gradient(180deg, rgba(255, 237, 213, 0.78) 0%, rgba(220, 252, 231, 0.74) 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.85);
     }
 
     .glass-card {
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(226, 232, 240, 0.85);
-      box-shadow: 0 8px 24px rgba(100, 116, 139, 0.06);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(253, 186, 116, 0.35);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.05);
     }
 
     .floating-badge {
-      background: radial-gradient(circle at 30% 30%, #a5b4fc 0%, #6366f1 55%, #4f46e5 100%);
-      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.5);
+      background: radial-gradient(circle at 30% 30%, #fde68a 0%, #fb923c 55%, #ea580c 100%);
+      box-shadow: 0 10px 25px rgba(249, 115, 22, 0.32), inset 0 2px 6px rgba(255, 255, 255, 0.55);
     }
 
     .page-fade {
@@ -78,20 +79,45 @@
       transition: all 0.25s ease;
     }
     .nav-item.active .timeline-dot {
-      background: #ec4899;
-      box-shadow: 0 0 0 5px rgba(236, 72, 153, 0.22), 0 0 12px rgba(236, 72, 153, 0.6);
+      background: #f97316;
+      box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.22), 0 0 12px rgba(245, 158, 11, 0.65);
       transform: scale(1.15);
     }
     .nav-item:not(.active):hover .timeline-dot {
-      background: #6366f1;
-      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.16);
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
     }
 
     .nav-item.active {
-      background: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.1);
-      color: #312e81;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.12);
+      color: #065f46;
       font-weight: 600;
+    }
+
+    /* Hiệu ứng kim tuyến - sao vàng - hoa hướng dương bay theo chuột */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: sparkleFloat var(--dur, 900ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sparkleFloat {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      }
+      40% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx) * 0.5), calc(-50% + var(--dy) * 0.5)) scale(1.15) rotate(calc(var(--rot) * 0.5));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2) rotate(var(--rot));
+      }
     }
 
     ::-webkit-scrollbar {
@@ -99,14 +125,14 @@
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(241, 245, 249, 0.5);
+      background: rgba(240, 253, 244, 0.6);
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(165, 180, 252, 0.7);
+      background: rgba(251, 146, 60, 0.55);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(99, 102, 241, 0.8);
+      background: rgba(16, 185, 129, 0.7);
     }
 
     .progress-fill {
@@ -114,27 +140,34 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-indigo-200 selection:text-indigo-900">
+<body class="antialiased selection:bg-amber-200 selection:text-emerald-950">
 
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/60 border-b border-white/70">
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/65 border-b border-white/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl bg-white/80 text-indigo-700 hover:bg-indigo-50 transition" aria-label="Mở mục lục">
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl bg-white/80 text-emerald-700 hover:bg-emerald-50 transition" aria-label="Mở mục lục">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <span class="font-serif-title italic text-xl sm:text-2xl font-semibold text-indigo-900 tracking-tight">
-          Digital Portfolio
+        <span class="font-serif-title italic text-xl sm:text-2xl font-semibold text-emerald-900 tracking-tight">
+          Digital Portfolio <span class="text-base not-italic">🌻</span>
         </span>
       </div>
 
-      <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-indigo-100 shadow-sm text-xs sm:text-sm font-semibold text-indigo-700">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-pink-500"></i>
-        <span id="header-course-badge">VNU1001 • Nhập môn Công nghệ số & AI</span>
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-amber-200 shadow-sm text-xs sm:text-sm font-semibold text-emerald-800">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-orange-500"></i>
+          <span id="header-course-badge">VNU1001 • Nhập môn Công nghệ số & AI</span>
+        </div>
+
+        <button id="toggle-sparkle-btn" type="button" title="Bật/tắt hiệu ứng kim tuyến" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100/90 hover:bg-amber-200/90 border border-amber-300 text-amber-900 text-xs font-semibold transition">
+          <span>✨</span>
+          <span class="hidden md:inline">Hiệu ứng: Bật</span>
+        </button>
       </div>
 
       <div class="hidden sm:block text-right leading-tight">
-        <div id="header-student-name" class="font-serif-title italic font-semibold text-indigo-900 text-sm">Lê Khánh Đăng</div>
-        <div id="header-student-id" class="text-[11px] font-medium text-indigo-500 tracking-wide">MSSV: 26040503</div>
+        <div id="header-student-name" class="font-serif-title italic font-semibold text-emerald-900 text-sm">Lê Khánh Đăng</div>
+        <div id="header-student-id" class="text-[11px] font-medium text-orange-600 tracking-wide">MSSV: 26040503</div>
       </div>
     </div>
   </header>
@@ -143,70 +176,70 @@
     <div class="glass-shell rounded-3xl overflow-hidden flex flex-col lg:flex-row min-h-[calc(100vh-8rem)]">
 
       <aside id="sidebar" class="glass-sidebar w-full lg:w-[300px] xl:w-[320px] shrink-0 p-5 sm:p-6 flex flex-col gap-6">
-        <div class="text-center border-b border-indigo-200/60 pb-3">
-          <p class="text-[11px] uppercase tracking-[0.18em] text-indigo-500 font-semibold">Digital Portfolio</p>
-          <p class="font-serif-title italic text-lg font-semibold text-indigo-900 mt-0.5">Bài tập dự án cá nhân</p>
+        <div class="text-center border-b border-orange-200/60 pb-3">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-orange-600 font-semibold">Digital Portfolio</p>
+          <p class="font-serif-title italic text-lg font-semibold text-emerald-900 mt-0.5">Bài tập dự án cá nhân</p>
         </div>
 
         <div class="glass-card rounded-2xl p-4 text-center">
-          <div class="w-24 h-28 mx-auto rounded-2xl overflow-hidden border-2 border-white shadow-md bg-gradient-to-br from-sky-100 to-indigo-100 mb-3">
-            <img id="sidebar-avatar" src="" alt="Ảnh đại diện sinh viên" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/240x280/e0e7ff/4338ca?text=Avatar';">
+          <div class="w-24 h-28 mx-auto rounded-2xl overflow-hidden border-2 border-white shadow-md bg-gradient-to-br from-orange-100 to-emerald-100 mb-3">
+            <img id="sidebar-avatar" src="" alt="Ảnh đại diện sinh viên" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/240x280/ffedd5/065f46?text=Avatar';">
           </div>
-          <p class="text-[10px] uppercase tracking-widest text-indigo-400 font-semibold">Sinh viên</p>
-          <h2 id="sidebar-student-name" class="font-serif-title italic text-xl font-bold text-indigo-950 mt-0.5"></h2>
-          <p id="sidebar-student-id" class="text-xs font-medium text-indigo-500 mt-0.5"></p>
+          <p class="text-[10px] uppercase tracking-widest text-orange-500 font-semibold">Sinh viên</p>
+          <h2 id="sidebar-student-name" class="font-serif-title italic text-xl font-bold text-emerald-950 mt-0.5"></h2>
+          <p id="sidebar-student-id" class="text-xs font-medium text-orange-600 mt-0.5"></p>
 
-          <div class="mt-3.5 pt-3 border-t border-indigo-100 text-left space-y-1.5 text-xs text-slate-600">
+          <div class="mt-3.5 pt-3 border-t border-emerald-100 text-left space-y-1.5 text-xs text-slate-600">
             <div class="flex gap-1.5">
-              <span class="font-semibold text-indigo-900 shrink-0">Chuyên ngành:</span>
+              <span class="font-semibold text-emerald-900 shrink-0">Chuyên ngành:</span>
               <span id="sidebar-major"></span>
             </div>
             <div class="flex gap-1.5">
-              <span class="font-semibold text-indigo-900 shrink-0">Đơn vị:</span>
+              <span class="font-semibold text-emerald-900 shrink-0">Đơn vị:</span>
               <span id="sidebar-school"></span>
             </div>
             <div class="flex gap-1.5">
-              <span class="font-semibold text-indigo-900 shrink-0">Học phần:</span>
+              <span class="font-semibold text-emerald-900 shrink-0">Học phần:</span>
               <span id="sidebar-course"></span>
             </div>
             <div class="flex gap-1.5">
-              <span class="font-semibold text-indigo-900 shrink-0">Mã lớp:</span>
+              <span class="font-semibold text-emerald-900 shrink-0">Mã lớp:</span>
               <span id="sidebar-class"></span>
             </div>
           </div>
         </div>
 
         <nav class="flex-1" aria-label="Mục lục Portfolio">
-          <div class="flex items-center justify-center gap-2 text-indigo-700 mb-3">
-            <span class="text-indigo-400 text-xs">✦</span>
+          <div class="flex items-center justify-center gap-2 text-emerald-800 mb-3">
+            <span class="text-orange-400 text-xs">✦</span>
             <span class="font-serif-title italic font-semibold text-base">Mục lục</span>
-            <span class="text-indigo-400 text-xs">✦</span>
+            <span class="text-orange-400 text-xs">✦</span>
           </div>
 
           <div id="nav-container" class="space-y-1"></div>
         </nav>
       </aside>
 
-      <section class="flex-1 flex flex-col bg-white/45 min-w-0">
+      <section class="flex-1 flex flex-col bg-white/50 min-w-0">
         <div id="page-content" class="flex-1 p-5 sm:p-8 lg:p-10 page-fade"></div>
 
-        <footer class="px-5 sm:px-8 lg:px-10 py-5 border-t border-indigo-100/80 bg-white/40 flex flex-col gap-3">
+        <footer class="px-5 sm:px-8 lg:px-10 py-5 border-t border-emerald-100/80 bg-white/45 flex flex-col gap-3">
           <div class="flex items-center justify-between gap-3">
-            <button id="prev-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-indigo-700 hover:bg-white/90 disabled:opacity-35 disabled:cursor-not-allowed transition">
+            <button id="prev-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-emerald-800 hover:bg-white/90 disabled:opacity-35 disabled:cursor-not-allowed transition">
               <i data-lucide="chevron-left" class="w-4 h-4"></i>
               <span>Trang trước</span>
             </button>
 
-            <span id="page-indicator" class="text-xs sm:text-sm font-medium text-indigo-500">Trang 1 / 9</span>
+            <span id="page-indicator" class="text-xs sm:text-sm font-medium text-orange-600">Trang 1 / 9</span>
 
-            <button id="next-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-indigo-700 hover:bg-white/90 disabled:opacity-35 disabled:cursor-not-allowed transition">
+            <button id="next-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-emerald-800 hover:bg-white/90 disabled:opacity-35 disabled:cursor-not-allowed transition">
               <span>Trang sau</span>
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
           </div>
 
           <div class="text-center text-[11px] sm:text-xs text-slate-500 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-1">
-            <span id="footer-name" class="font-serif-title italic font-semibold text-indigo-900"></span>
+            <span id="footer-name" class="font-serif-title italic font-semibold text-emerald-900"></span>
             <span>•</span>
             <span id="footer-phone" class="inline-flex items-center gap-1"></span>
             <span>•</span>
@@ -217,8 +250,8 @@
     </div>
   </main>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-indigo-900 text-white text-sm shadow-xl">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-emerald-900 text-white text-sm shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-300 shrink-0"></i>
     <span id="toast-message"></span>
   </div>
 
@@ -234,7 +267,7 @@
         classCode: "E252XXX",
         phone: "+84 912 345 678",
         email: "26040503@vnu.edu.vn",
-        avatarUrl: "https://placehold.co/240x280/e0e7ff/4338ca?text=Anh+cua+ban"
+        avatarUrl: "https://placehold.co/240x280/ffedd5/065f46?text=Anh+cua+ban"
       },
 
       intro: {
@@ -356,10 +389,10 @@
           { label: "Liêm chính\nhọc thuật", value: 95 }
         ],
         academicSkills: [
-          { label: "Tư duy phản biện", value: 88, color: "from-indigo-500 to-violet-500" },
-          { label: "Biên tập và kiểm chứng thông tin", value: 90, color: "from-pink-400 to-rose-500" },
-          { label: "Liêm chính học thuật", value: 95, color: "from-emerald-400 to-teal-500" },
-          { label: "Trình bày và tổ chức nội dung", value: 87, color: "from-sky-400 to-blue-500" }
+          { label: "Tư duy phản biện", value: 88, color: "from-orange-400 to-amber-400" },
+          { label: "Biên tập và kiểm chứng thông tin", value: 90, color: "from-emerald-400 to-teal-500" },
+          { label: "Liêm chính học thuật", value: 95, color: "from-lime-500 to-emerald-500" },
+          { label: "Trình bày và tổ chức nội dung", value: 87, color: "from-amber-400 to-orange-500" }
         ],
         toolsUsed: [
           "Windows Explorer / Finder", "Google Drive", "Google Scholar", "ERIC",
@@ -386,6 +419,65 @@
 
     let currentPageIndex = 0;
     const localPreviewUrls = {};
+
+    // =====================================================================
+    // HIỆU ỨNG KIM TUYẾN - SAO VÀNG - HOA HƯỚNG DƯƠNG BAY THEO CHUỘT
+    // =====================================================================
+    let sparkleEnabled = true;
+    let lastSparkleTime = 0;
+    const SPARKLE_ITEMS = ["🌻", "✨", "⭐", "✦", "🌼", "💛"];
+    const SPARKLE_COLORS = ["#facc15", "#fb923c", "#f59e0b", "#34d399", "#fde047"];
+
+    function spawnSparkle(x, y) {
+      const el = document.createElement("span");
+      el.className = "sparkle-particle";
+
+      const useEmoji = Math.random() < 0.65;
+      if (useEmoji) {
+        el.textContent = SPARKLE_ITEMS[Math.floor(Math.random() * SPARKLE_ITEMS.length)];
+        el.style.fontSize = `${Math.floor(Math.random() * 10) + 12}px`;
+      } else {
+        el.textContent = "●";
+        el.style.fontSize = `${Math.floor(Math.random() * 6) + 5}px`;
+        el.style.color = SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
+        el.style.textShadow = `0 0 8px ${el.style.color}`;
+      }
+
+      const dx = (Math.random() - 0.5) * 60;
+      const dy = Math.random() * -45 - 10;
+      const rot = (Math.random() - 0.5) * 180;
+      const dur = 650 + Math.random() * 500;
+
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.setProperty("--dx", `${dx}px`);
+      el.style.setProperty("--dy", `${dy}px`);
+      el.style.setProperty("--rot", `${rot}deg`);
+      el.style.setProperty("--dur", `${dur}ms`);
+
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), dur + 50);
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      if (!sparkleEnabled) return;
+      const now = Date.now();
+      if (now - lastSparkleTime < 45) return;
+      lastSparkleTime = now;
+      spawnSparkle(e.clientX, e.clientY);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!sparkleEnabled) return;
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          spawnSparkle(
+            e.clientX + (Math.random() - 0.5) * 20,
+            e.clientY + (Math.random() - 0.5) * 20
+          );
+        }, i * 30);
+      }
+    });
 
     let toastTimer = null;
     function showToast(message) {
@@ -417,8 +509,8 @@
       document.getElementById("sidebar-class").textContent = s.classCode;
 
       document.getElementById("footer-name").textContent = s.name;
-      document.getElementById("footer-phone").innerHTML = `<i data-lucide="phone" class="w-3 h-3 text-indigo-400"></i> ${s.phone}`;
-      document.getElementById("footer-email").innerHTML = `<i data-lucide="mail" class="w-3 h-3 text-indigo-400"></i> ${s.email}`;
+      document.getElementById("footer-phone").innerHTML = `<i data-lucide="phone" class="w-3 h-3 text-orange-400"></i> ${s.phone}`;
+      document.getElementById("footer-email").innerHTML = `<i data-lucide="mail" class="w-3 h-3 text-emerald-500"></i> ${s.email}`;
     }
 
     function renderNav() {
@@ -426,23 +518,23 @@
       let html = "";
 
       html += `
-        <button type="button" data-index="0" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-serif-title italic text-base text-indigo-900 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === 0 ? 'active' : ''}">
+        <button type="button" data-index="0" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-serif-title italic text-base text-emerald-950 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === 0 ? 'active' : ''}">
           <span>Lời mở đầu</span>
         </button>
       `;
 
-      html += `<div class="pt-3 pb-1 px-3.5 font-serif-title italic font-semibold text-base text-indigo-900">Bài tập</div>`;
+      html += `<div class="pt-3 pb-1 px-3.5 font-serif-title italic font-semibold text-base text-emerald-950">Bài tập</div>`;
 
       html += `<div class="relative pl-5 space-y-1">
-        <div class="absolute left-[11px] top-3 bottom-3 w-[1.5px] bg-indigo-200/90 border-l border-dashed border-indigo-300"></div>
+        <div class="absolute left-[11px] top-3 bottom-3 w-[1.5px] bg-orange-200 border-l border-dashed border-orange-300"></div>
       `;
       PORTFOLIO_DATA.assignments.forEach((a, i) => {
         const pageIdx = i + 1;
         const isActive = currentPageIndex === pageIdx;
         html += `
-          <button type="button" data-index="${pageIdx}" class="nav-item relative w-full text-left px-2.5 py-2 rounded-xl text-xs leading-snug text-indigo-900/90 hover:bg-white/60 transition flex items-start gap-2.5 ${isActive ? 'active' : ''}">
-            <span class="timeline-dot absolute -left-[14px] top-3 w-2.5 h-2.5 rounded-full bg-indigo-300 border-2 border-white"></span>
-            <span class="font-semibold text-indigo-400 shrink-0">${a.id}</span>
+          <button type="button" data-index="${pageIdx}" class="nav-item relative w-full text-left px-2.5 py-2 rounded-xl text-xs leading-snug text-emerald-950/90 hover:bg-white/60 transition flex items-start gap-2.5 ${isActive ? 'active' : ''}">
+            <span class="timeline-dot absolute -left-[14px] top-3 w-2.5 h-2.5 rounded-full bg-emerald-300 border-2 border-white"></span>
+            <span class="font-semibold text-orange-500 shrink-0">${a.id}</span>
             <span class="font-serif-title italic text-[13px]">${a.shortTitle}</span>
           </button>
         `;
@@ -451,14 +543,14 @@
 
       const overviewIdx = PAGES.length - 2;
       html += `
-        <button type="button" data-index="${overviewIdx}" class="nav-item w-full text-left mt-2 px-3.5 py-2 rounded-xl font-serif-title italic text-sm text-indigo-800 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === overviewIdx ? 'active' : ''}">
+        <button type="button" data-index="${overviewIdx}" class="nav-item w-full text-left mt-2 px-3.5 py-2 rounded-xl font-serif-title italic text-sm text-emerald-900 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === overviewIdx ? 'active' : ''}">
           <span>Tổng quan</span>
         </button>
       `;
 
       const conclusionIdx = PAGES.length - 1;
       html += `
-        <button type="button" data-index="${conclusionIdx}" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-serif-title italic text-base text-indigo-900 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === conclusionIdx ? 'active' : ''}">
+        <button type="button" data-index="${conclusionIdx}" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-serif-title italic text-base text-emerald-950 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === conclusionIdx ? 'active' : ''}">
           <span>Lời kết</span>
         </button>
       `;
@@ -495,19 +587,19 @@
       let gridPolygons = "";
       for (let l = 1; l <= levels; l++) {
         const pts = skills.map((_, i) => getPoint(i, l / levels).join(",")).join(" ");
-        gridPolygons += `<polygon points="${pts}" fill="none" stroke="#e2e8f0" stroke-width="1" />`;
+        gridPolygons += `<polygon points="${pts}" fill="none" stroke="#d1fae5" stroke-width="1" />`;
       }
 
       let axes = "";
       skills.forEach((_, i) => {
         const [x, y] = getPoint(i, 1);
-        axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#d1fae5" stroke-width="1" />`;
       });
 
       const dataPoints = skills.map((s, i) => getPoint(i, s.value / 100).join(",")).join(" ");
       const dots = skills.map((s, i) => {
         const [x, y] = getPoint(i, s.value / 100);
-        return `<circle cx="${x}" cy="${y}" r="3.5" fill="#6366f1" stroke="#fff" stroke-width="1.5" />`;
+        return `<circle cx="${x}" cy="${y}" r="3.5" fill="#f97316" stroke="#fff" stroke-width="1.5" />`;
       }).join("");
 
       const labels = skills.map((s, i) => {
@@ -517,14 +609,14 @@
         const tspans = lines.map((line, li) =>
           `<tspan x="${x}" dy="${li === 0 ? 0 : 12}">${line}</tspan>`
         ).join("");
-        return `<text x="${x}" y="${y - (lines.length - 1) * 5}" text-anchor="${anchor}" fill="#475569" font-size="10.5" font-weight="500">${tspans}</text>`;
+        return `<text x="${x}" y="${y - (lines.length - 1) * 5}" text-anchor="${anchor}" fill="#334155" font-size="10.5" font-weight="500">${tspans}</text>`;
       }).join("");
 
       return `
         <svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[300px] h-auto mx-auto overflow-visible">
           ${gridPolygons}
           ${axes}
-          <polygon points="${dataPoints}" fill="rgba(99, 102, 241, 0.22)" stroke="#6366f1" stroke-width="2" />
+          <polygon points="${dataPoints}" fill="rgba(251, 146, 60, 0.24)" stroke="#f97316" stroke-width="2" />
           ${dots}
           ${labels}
         </svg>
@@ -533,10 +625,10 @@
 
     function renderHeaderBlock(subtitle, title, badgeText) {
       return `
-        <div class="flex items-start justify-between gap-4 pb-5 border-b border-indigo-100 mb-6">
+        <div class="flex items-start justify-between gap-4 pb-5 border-b border-orange-100 mb-6">
           <div>
-            <p class="text-xs font-semibold text-pink-500 tracking-wide mb-1">${subtitle}</p>
-            <h1 class="font-serif-title italic text-2xl sm:text-4xl font-bold text-indigo-950 leading-tight">${title}</h1>
+            <p class="text-xs font-semibold text-orange-500 tracking-wide mb-1">${subtitle}</p>
+            <h1 class="font-serif-title italic text-2xl sm:text-4xl font-bold text-emerald-950 leading-tight">${title}</h1>
           </div>
           <div class="floating-badge w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0 flex items-center justify-center text-center p-2">
             <span class="text-[10px] sm:text-[11px] font-bold text-white leading-tight whitespace-pre-line">${badgeText}</span>
@@ -551,11 +643,11 @@
         ${renderHeaderBlock(d.subtitle, d.title, d.badge)}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="glass-card rounded-2xl p-6">
-            <h2 class="font-serif-title italic text-xl font-bold text-indigo-900 mb-4">Mục tiêu học tập và định hướng</h2>
+            <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-4">Mục tiêu học tập và định hướng</h2>
             <ul class="space-y-3 text-sm text-slate-600 leading-relaxed">
               ${d.learningGoals.map(goal => `
-                <li class="flex items-start gap-2.5 pb-3 border-b border-dashed border-indigo-100 last:border-none last:pb-0">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>
+                <li class="flex items-start gap-2.5 pb-3 border-b border-dashed border-orange-100 last:border-none last:pb-0">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0"></span>
                   <span>${goal}</span>
                 </li>
               `).join("")}
@@ -564,11 +656,11 @@
 
           <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <h2 class="font-serif-title italic text-xl font-bold text-indigo-900 mb-4">Mục tiêu của portfolio</h2>
+              <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-4">Mục tiêu của portfolio</h2>
               <p class="text-sm text-slate-600 leading-relaxed">${d.portfolioGoals}</p>
             </div>
-            <div class="mt-6 p-4 rounded-xl bg-indigo-50/80 border border-indigo-100 text-xs text-indigo-800 flex items-start gap-2.5">
-              <i data-lucide="info" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+            <div class="mt-6 p-4 rounded-xl bg-emerald-50/80 border border-emerald-100 text-xs text-emerald-900 flex items-start gap-2.5">
+              <i data-lucide="info" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
               <span>Cấu trúc mỗi bài tập được tối giản gồm: <strong>Tóm tắt nhanh</strong>, <strong>Bản PDF thực hành trực tiếp</strong> và <strong>Tự đánh giá</strong> để giảng viên tiện theo dõi nhất.</span>
             </div>
           </div>
@@ -586,18 +678,18 @@
         <div class="space-y-5">
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <div class="flex items-center gap-2 mb-3">
-              <i data-lucide="book-open-check" class="w-5 h-5 text-indigo-600"></i>
-              <h2 class="font-serif-title italic text-lg sm:text-xl font-bold text-indigo-900">I. Tóm tắt nội dung bài học</h2>
+              <i data-lucide="book-open-check" class="w-5 h-5 text-emerald-600"></i>
+              <h2 class="font-serif-title italic text-lg sm:text-xl font-bold text-emerald-900">I. Tóm tắt nội dung bài học</h2>
             </div>
 
-            <p class="text-sm text-slate-700 bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 mb-4">
-              <strong class="text-indigo-950">Mục tiêu:</strong> ${a.objective}
+            <p class="text-sm text-slate-700 bg-orange-50/75 border border-orange-100 rounded-xl p-3.5 mb-4">
+              <strong class="text-emerald-950">Mục tiêu:</strong> ${a.objective}
             </p>
 
             <ul class="space-y-2 text-sm text-slate-600 mb-4">
               ${a.summaryPoints.map(pt => `
                 <li class="flex items-start gap-2.5 leading-relaxed">
-                  <i data-lucide="check" class="w-4 h-4 text-pink-500 shrink-0 mt-0.5"></i>
+                  <i data-lucide="check" class="w-4 h-4 text-orange-500 shrink-0 mt-0.5"></i>
                   <span>${pt}</span>
                 </li>
               `).join("")}
@@ -606,7 +698,7 @@
             <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
               <span class="text-xs font-semibold text-slate-500 mr-1">Công cụ:</span>
               ${a.tools.map(tool => `
-                <span class="px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">${tool}</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-100">${tool}</span>
               `).join("")}
             </div>
           </div>
@@ -614,23 +706,23 @@
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div class="flex items-center gap-2">
-                <i data-lucide="file-text" class="w-5 h-5 text-pink-500"></i>
-                <h2 class="font-serif-title italic text-lg sm:text-xl font-bold text-indigo-900">II. Bài thực hành (PDF)</h2>
+                <i data-lucide="file-text" class="w-5 h-5 text-orange-500"></i>
+                <h2 class="font-serif-title italic text-lg sm:text-xl font-bold text-emerald-900">II. Bài thực hành (PDF)</h2>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
-                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition">
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-orange-200 text-orange-700 hover:bg-orange-50 transition">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                   <span>Chọn PDF xem thử</span>
                   <input type="file" accept="application/pdf" class="hidden" onchange="handleLocalPdfSelect(event, '${a.id}')">
                 </label>
 
-                <a href="${hasPdf ? activePdfUrl : '#'}" ${hasPdf ? 'target="_blank" rel="noopener"' : 'onclick="event.preventDefault(); showToast(\'Chưa gắn link PDF cho bài này. Cậu hãy bấm Chọn PDF xem thử hoặc dán link vào pdfUrl!\');"'} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-100 text-sky-800 hover:bg-sky-200 transition">
+                <a href="${hasPdf ? activePdfUrl : '#'}" ${hasPdf ? 'target="_blank" rel="noopener"' : 'onclick="event.preventDefault(); showToast(\'Chưa gắn link PDF cho bài này!\');"'} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                   <span>Mở ở tab mới</span>
                 </a>
 
-                <a href="${hasPdf ? activePdfUrl : '#'}" ${hasPdf ? `download="Bai-thuc-hanh-${a.id}.pdf"` : 'onclick="event.preventDefault(); showToast(\'Chưa gắn link PDF để tải xuống!\');"'} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+                <a href="${hasPdf ? activePdfUrl : '#'}" ${hasPdf ? `download="Bai-thuc-hanh-${a.id}.pdf"` : 'onclick="event.preventDefault(); showToast(\'Chưa gắn link PDF để tải xuống!\');"'} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-500 text-white hover:bg-orange-600 shadow-sm transition">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                   <span>Tải xuống PDF</span>
                 </a>
@@ -638,27 +730,24 @@
             </div>
 
             ${hasPdf ? `
-              <div class="rounded-2xl overflow-hidden border border-indigo-100 bg-slate-50 shadow-inner">
+              <div class="rounded-2xl overflow-hidden border border-orange-100 bg-slate-50 shadow-inner">
                 <iframe src="${activePdfUrl}" class="w-full h-[520px] sm:h-[620px]" title="Xem trước PDF bài ${a.id}"></iframe>
               </div>
-              ${localPreviewUrls[a.id] ? `<p class="text-[11px] text-emerald-600 mt-2 flex items-center gap-1"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Đang xem thử file PDF từ máy của bạn (chỉ hiển thị tạm thời trên trình duyệt).</p>` : ''}
+              ${localPreviewUrls[a.id] ? `<p class="text-[11px] text-emerald-600 mt-2 flex items-center gap-1"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Đang xem thử file PDF từ máy của bạn.</p>` : ''}
             ` : `
-              <div class="rounded-2xl border-2 border-dashed border-indigo-200 bg-gradient-to-br from-sky-50/70 via-white to-violet-50/70 p-8 sm:p-12 text-center">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-3">
+              <div class="rounded-2xl border-2 border-dashed border-orange-200 bg-gradient-to-br from-orange-50/70 via-white to-emerald-50/70 p-8 sm:p-12 text-center">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-3">
                   <i data-lucide="file-up" class="w-7 h-7"></i>
                 </div>
-                <h3 class="font-semibold text-indigo-950 text-base mb-1.5">Khung xem trước file PDF bài thực hành ${a.id}</h3>
-                <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed mb-4">
-                  Cậu có thể bấm nút <strong>"Chọn PDF xem thử"</strong> ở góc trên để xem ngay file từ máy tính, hoặc dán đường dẫn file thật vào trường <code class="px-1.5 py-0.5 rounded bg-indigo-100/80 text-indigo-800 text-[11px]">pdfUrl</code> trong code để nhúng cố định.
-                </p>
+                <h3 class="font-semibold text-emerald-950 text-base mb-1.5">Khung xem trước file PDF bài thực hành ${a.id}</h3>
               </div>
             `}
           </div>
 
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <div class="flex items-center gap-2 mb-2.5">
-              <i data-lucide="sparkles" class="w-5 h-5 text-emerald-500"></i>
-              <h2 class="font-serif-title italic text-lg font-bold text-indigo-900">III. Tự đánh giá & Rút kinh nghiệm</h2>
+              <i data-lucide="sparkles" class="w-5 h-5 text-amber-500"></i>
+              <h2 class="font-serif-title italic text-lg font-bold text-emerald-900">III. Tự đánh giá & Rút kinh nghiệm</h2>
             </div>
             <p class="text-sm text-slate-600 leading-relaxed italic">"${a.reflection}"</p>
           </div>
@@ -673,22 +762,22 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
           <div class="glass-card rounded-2xl p-6">
-            <h2 class="font-serif-title italic text-xl font-bold text-indigo-900 mb-4">Năng lực số</h2>
+            <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-4">Năng lực số</h2>
             <div class="py-2">
               ${createRadarChartSVG(d.radarSkills)}
             </div>
           </div>
 
           <div class="glass-card rounded-2xl p-6 flex flex-col justify-center">
-            <h2 class="font-serif-title italic text-xl font-bold text-indigo-900 mb-5">Năng lực học thuật và tư duy</h2>
+            <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-5">Năng lực học thuật và tư duy</h2>
             <div class="space-y-4">
               ${d.academicSkills.map(skill => `
                 <div>
                   <div class="flex justify-between items-center text-xs sm:text-sm font-medium text-slate-700 mb-1.5">
                     <span>${skill.label}</span>
-                    <span class="font-semibold text-indigo-600">${skill.value}%</span>
+                    <span class="font-semibold text-emerald-700">${skill.value}%</span>
                   </div>
-                  <div class="w-full h-2.5 rounded-full bg-indigo-100/80 overflow-hidden">
+                  <div class="w-full h-2.5 rounded-full bg-emerald-100/80 overflow-hidden">
                     <div class="progress-fill h-full rounded-full bg-gradient-to-r ${skill.color}" style="width: ${skill.value}%;"></div>
                   </div>
                 </div>
@@ -698,10 +787,10 @@
         </div>
 
         <div class="glass-card rounded-2xl p-6">
-          <h2 class="font-serif-title italic text-xl font-bold text-indigo-900 mb-4">Công cụ đã sử dụng</h2>
+          <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-4">Công cụ đã sử dụng</h2>
           <div class="flex flex-wrap gap-2.5">
             ${d.toolsUsed.map(tool => `
-              <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-indigo-100 text-indigo-700 shadow-sm hover:border-indigo-300 transition">${tool}</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-orange-100 text-emerald-800 shadow-sm hover:border-orange-300 transition">${tool}</span>
             `).join("")}
           </div>
         </div>
@@ -715,21 +804,21 @@
         ${renderHeaderBlock(d.subtitle, d.title, d.badge)}
         <div class="space-y-5">
           <div class="glass-card rounded-2xl p-6 sm:p-7">
-            <h2 class="font-serif-title italic text-xl font-bold text-indigo-900 mb-3">Lời cảm ơn</h2>
+            <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-3">Lời cảm ơn</h2>
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">${d.thankYou}</p>
-            <h2 class="font-serif-title italic text-xl font-bold text-indigo-900 mb-3">Định hướng sau môn học</h2>
+            <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-3">Định hướng sau môn học</h2>
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${d.futurePlan}</p>
           </div>
 
-          <div class="glass-card rounded-2xl p-6 bg-gradient-to-r from-sky-50/90 to-violet-50/90">
-            <h3 class="font-serif-title italic text-lg font-bold text-indigo-900 mb-3">Thông tin liên hệ</h3>
+          <div class="glass-card rounded-2xl p-6 bg-gradient-to-r from-orange-50/90 to-emerald-50/90">
+            <h3 class="font-serif-title italic text-lg font-bold text-emerald-900 mb-3">Thông tin liên hệ</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
-              <div class="flex items-center gap-2.5 bg-white/80 rounded-xl p-3 border border-indigo-100">
-                <i data-lucide="user" class="w-4 h-4 text-indigo-500"></i>
+              <div class="flex items-center gap-2.5 bg-white/85 rounded-xl p-3 border border-orange-100">
+                <i data-lucide="user" class="w-4 h-4 text-orange-500"></i>
                 <span>${s.name} (${s.mssv})</span>
               </div>
-              <div class="flex items-center gap-2.5 bg-white/80 rounded-xl p-3 border border-indigo-100">
-                <i data-lucide="mail" class="w-4 h-4 text-pink-500"></i>
+              <div class="flex items-center gap-2.5 bg-white/85 rounded-xl p-3 border border-emerald-100">
+                <i data-lucide="mail" class="w-4 h-4 text-emerald-600"></i>
                 <span>${s.email}</span>
               </div>
             </div>
@@ -792,6 +881,14 @@
 
       document.getElementById("prev-btn").addEventListener("click", () => goToPage(currentPageIndex - 1));
       document.getElementById("next-btn").addEventListener("click", () => goToPage(currentPageIndex + 1));
+
+      const toggleBtn = document.getElementById("toggle-sparkle-btn");
+      toggleBtn.addEventListener("click", () => {
+        sparkleEnabled = !sparkleEnabled;
+        const label = toggleBtn.querySelector("span:last-child");
+        if (label) label.textContent = sparkleEnabled ? "Hiệu ứng: Bật" : "Hiệu ứng: Tắt";
+        showToast(sparkleEnabled ? "Đã bật kim tuyến & hướng dương 🌻" : "Đã tắt hiệu ứng chuột");
+      });
 
       const mobileBtn = document.getElementById("mobile-menu-btn");
       const sidebar = document.getElementById("sidebar");
