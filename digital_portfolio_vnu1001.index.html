@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Portfolio - Cá nhân</title>
+  <title>Digital Portfolio - Lê Khánh Đăng</title>
 
   <!-- Tải Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,13 +17,11 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    /* Cấu hình font chữ */
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
       color: #2d3154;
       min-height: 100vh;
       overflow-x: hidden;
-      /* Nền trời pastel xanh dương - tím - hồng mềm mại */
       background:
         radial-gradient(circle at 12% 18%, rgba(186, 230, 253, 0.85) 0%, transparent 45%),
         radial-gradient(circle at 88% 12%, rgba(221, 214, 254, 0.85) 0%, transparent 48%),
@@ -37,7 +35,6 @@
       font-family: 'Playfair Display', serif;
     }
 
-    /* Hiệu ứng kính mờ Glassmorphism */
     .glass-shell {
       background: rgba(255, 255, 255, 0.68);
       backdrop-filter: blur(18px);
@@ -57,13 +54,11 @@
       box-shadow: 0 8px 24px rgba(100, 116, 139, 0.06);
     }
 
-    /* Huy hiệu tròn nổi bật ở góc trên bên phải mỗi trang */
     .floating-badge {
       background: radial-gradient(circle at 30% 30%, #a5b4fc 0%, #6366f1 55%, #4f46e5 100%);
       box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.5);
     }
 
-    /* Hiệu ứng chuyển trang mượt mà */
     .page-fade {
       animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -79,7 +74,6 @@
       }
     }
 
-    /* Timeline chấm tròn ở mục lục bài tập */
     .timeline-dot {
       transition: all 0.25s ease;
     }
@@ -100,7 +94,6 @@
       font-weight: 600;
     }
 
-    /* Thanh cuộn tinh tế */
     ::-webkit-scrollbar {
       width: 7px;
       height: 7px;
@@ -116,7 +109,6 @@
       background: rgba(99, 102, 241, 0.8);
     }
 
-    /* Hoạt ảnh thanh tiến độ */
     .progress-fill {
       transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -124,9 +116,6 @@
 </head>
 <body class="antialiased selection:bg-indigo-200 selection:text-indigo-900">
 
-  <!-- ===================================================================== -->
-  <!-- THANH HEADER TRÊN CÙNG                                                -->
-  <!-- ===================================================================== -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/60 border-b border-white/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
@@ -144,28 +133,21 @@
       </div>
 
       <div class="hidden sm:block text-right leading-tight">
-        <div id="header-student-name" class="font-serif-title italic font-semibold text-indigo-900 text-sm">Nguyễn Minh Anh</div>
-        <div id="header-student-id" class="text-[11px] font-medium text-indigo-500 tracking-wide">MSSV: 2504XXXX</div>
+        <div id="header-student-name" class="font-serif-title italic font-semibold text-indigo-900 text-sm">Lê Khánh Đăng</div>
+        <div id="header-student-id" class="text-[11px] font-medium text-indigo-500 tracking-wide">MSSV: 26040503</div>
       </div>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- KHUNG NỘI DUNG CHÍNH (SIDEBAR + MAIN CONTENT)                         -->
-  <!-- ===================================================================== -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
     <div class="glass-shell rounded-3xl overflow-hidden flex flex-col lg:flex-row min-h-[calc(100vh-8rem)]">
 
-      <!-- SIDEBAR BÊN TRÁI (Tự động chuyển thành ngăn kéo trên mobile) -->
       <aside id="sidebar" class="glass-sidebar w-full lg:w-[300px] xl:w-[320px] shrink-0 p-5 sm:p-6 flex flex-col gap-6">
-
-        <!-- Tiêu đề nhỏ Sidebar -->
         <div class="text-center border-b border-indigo-200/60 pb-3">
           <p class="text-[11px] uppercase tracking-[0.18em] text-indigo-500 font-semibold">Digital Portfolio</p>
           <p class="font-serif-title italic text-lg font-semibold text-indigo-900 mt-0.5">Bài tập dự án cá nhân</p>
         </div>
 
-        <!-- Khung thông tin sinh viên -->
         <div class="glass-card rounded-2xl p-4 text-center">
           <div class="w-24 h-28 mx-auto rounded-2xl overflow-hidden border-2 border-white shadow-md bg-gradient-to-br from-sky-100 to-indigo-100 mb-3">
             <img id="sidebar-avatar" src="" alt="Ảnh đại diện sinh viên" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/240x280/e0e7ff/4338ca?text=Avatar';">
@@ -194,7 +176,6 @@
           </div>
         </div>
 
-        <!-- Mục lục điều hướng dạng timeline -->
         <nav class="flex-1" aria-label="Mục lục Portfolio">
           <div class="flex items-center justify-center gap-2 text-indigo-700 mb-3">
             <span class="text-indigo-400 text-xs">✦</span>
@@ -202,20 +183,13 @@
             <span class="text-indigo-400 text-xs">✦</span>
           </div>
 
-          <div id="nav-container" class="space-y-1">
-            <!-- Nội dung menu được render tự động từ JavaScript -->
-          </div>
+          <div id="nav-container" class="space-y-1"></div>
         </nav>
       </aside>
 
-      <!-- KHU VỰC NỘI DUNG CHÍNH BÊN PHẢI -->
       <section class="flex-1 flex flex-col bg-white/45 min-w-0">
-        <!-- Khung nội dung trang hiện tại -->
-        <div id="page-content" class="flex-1 p-5 sm:p-8 lg:p-10 page-fade">
-          <!-- Render động theo mục đang chọn -->
-        </div>
+        <div id="page-content" class="flex-1 p-5 sm:p-8 lg:p-10 page-fade"></div>
 
-        <!-- Chân trang điều hướng Trang trước / Trang sau -->
         <footer class="px-5 sm:px-8 lg:px-10 py-5 border-t border-indigo-100/80 bg-white/40 flex flex-col gap-3">
           <div class="flex items-center justify-between gap-3">
             <button id="prev-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-indigo-700 hover:bg-white/90 disabled:opacity-35 disabled:cursor-not-allowed transition">
@@ -243,37 +217,23 @@
     </div>
   </main>
 
-  <!-- Thông báo nổi (Toast) thay thế cho alert() -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-indigo-900 text-white text-sm shadow-xl">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i>
     <span id="toast-message"></span>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- DỮ LIỆU & XỬ LÝ JAVASCRIPT                                            -->
-  <!-- Cậu chỉ cần sửa nội dung trong PORTFOLIO_DATA ngay bên dưới là xong!  -->
-  <!-- ===================================================================== -->
   <script>
-    /**
-     * =====================================================================
-     *  KHU VỰC CHỈNH SỬA DỮ LIỆU (PORTFOLIO_DATA)
-     *  - Đổi thông tin cá nhân trong mục `student`
-     *  - Đổi link file PDF của từng bài trong mục `assignments` (trường `pdfUrl`)
-     *    Ví dụ: nếu cậu để file pdf cùng thư mục với file html thì ghi "./bai-01.pdf"
-     *    Hoặc dán link Google Drive/GitHub Pages đều được.
-     * =====================================================================
-     */
     const PORTFOLIO_DATA = {
       student: {
-        name: "Nguyễn Minh Anh",
-        mssv: "2504XXXX",
+        name: "Lê Khánh Đăng",
+        mssv: "26040503",
         major: "Ngôn ngữ Anh",
         school: "Trường ĐH Ngoại ngữ, ĐHQGHN",
         course: "VNU1001",
         courseFullName: "VNU1001 • Nhập môn Công nghệ số & AI",
         classCode: "E252XXX",
         phone: "+84 912 345 678",
-        email: "2504XXXX@vnu.edu.vn",
+        email: "26040503@vnu.edu.vn",
         avatarUrl: "https://placehold.co/240x280/e0e7ff/4338ca?text=Anh+cua+ban"
       },
 
@@ -303,7 +263,7 @@
             "Thực hành nén/giải nén tệp, quản lý định dạng (.docx, .pdf, .xlsx) và đồng bộ lên Google Drive."
           ],
           tools: ["Windows Explorer / Finder", "Google Drive", "WinRAR / 7-Zip"],
-          pdfUrl: "", // <-- Dán đường dẫn file PDF bài 01 của cậu vào đây, ví dụ: "./pdf/bai-01.pdf"
+          pdfUrl: "./26040503_Lê Khánh Đăng_CNS1.pdf",
           reflection: "Sau bài thực hành, góc làm việc trên máy tính của mình gọn gàng hơn hẳn, không còn tình trạng tải về để lẫn lộn ở Downloads và mất thời gian tìm lại file bài cũ."
         },
         {
@@ -318,7 +278,7 @@
             "Lập bảng thẩm định độ tin cậy (tính cập nhật, mức độ liên quan, tác giả, tính chính xác, mục đích) cho từng nguồn."
           ],
           tools: ["Google Scholar", "ERIC", "ScienceDirect", "Google Sheets"],
-          pdfUrl: "", // <-- Dán đường dẫn file PDF bài 02 của cậu vào đây
+          pdfUrl: "./26040503_Lê Khánh Đăng_CNS2.pdf",
           reflection: "Mình đã hình thành thói quen kiểm chứng nguồn gốc và tác giả trước khi trích dẫn bất kỳ số liệu hay luận điểm nào vào bài viết học thuật."
         },
         {
@@ -333,7 +293,7 @@
             "Ứng dụng AI hỗ trợ tóm tắt bài đọc, lập dàn ý thuyết trình và luyện tập từ vựng/ngữ pháp theo trình độ."
           ],
           tools: ["ChatGPT", "Google Gemini", "Claude"],
-          pdfUrl: "", // <-- Dán đường dẫn file PDF bài 03 của cậu vào đây
+          pdfUrl: "./26040503_Lê Khánh Đăng_CNS3.pdf",
           reflection: "Càng mô tả rõ ngữ cảnh và tiêu chí đầu ra, AI càng trả lời sát ý hơn. Việc đặt câu hỏi tốt thực ra giúp mình tư duy mạch lạc hơn rất nhiều."
         },
         {
@@ -348,7 +308,7 @@
             "Thực hành góp ý trực tiếp bằng tính năng Comment/Suggesting trên Google Docs để tránh ghi đè nhầm bài của nhau."
           ],
           tools: ["Google Docs", "Google Sheets", "Google Drive", "Zalo"],
-          pdfUrl: "", // <-- Dán đường dẫn file PDF bài 04 của cậu vào đây
+          pdfUrl: "./26040503_Lê Khánh Đăng_CNS4.pdf",
           reflection: "Khi mọi thứ được cập nhật trên cùng một file online, nhóm đỡ hẳn cảnh gửi đi gửi lại hàng chục file Word có tên 'final_v2_chot_that'."
         },
         {
@@ -363,7 +323,7 @@
             "Ghi nhận nguồn tài nguyên hình ảnh, biểu tượng hợp lệ và tuân thủ quy tắc bản quyền số."
           ],
           tools: ["Canva", "PowerPoint", "Google Gemini"],
-          pdfUrl: "", // <-- Dán đường dẫn file PDF bài 05 của cậu vào đây
+          pdfUrl: "./26040503_Lê Khánh Đăng_CNS5.pdf",
           reflection: "Mình học được rằng một sản phẩm đẹp không cần quá nhiều hiệu ứng rối mắt, quan trọng nhất là bố cục rõ ràng và dẫn dắt mắt người xem tự nhiên."
         },
         {
@@ -378,7 +338,7 @@
             "Xây dựng cam kết cá nhân về việc minh bạch khi có sử dụng AI hỗ trợ trong quá trình học tập và nghiên cứu."
           ],
           tools: ["Google Scholar", "ChatGPT", "Google Docs"],
-          pdfUrl: "", // <-- Dán đường dẫn file PDF bài 06 của cậu vào đây
+          pdfUrl: "./26040503_Lê Khánh Đăng_CNS6.pdf",
           reflection: "AI là một trợ lý học tập tuyệt vời nếu mình dùng nó để mở rộng tư duy và kiểm tra lại hiểu biết, chứ không phải công cụ để chép bài."
         }
       ],
@@ -387,7 +347,6 @@
         badge: "Bài tập\n& kỹ năng",
         subtitle: "Tổng quan bài tập",
         title: "Kỹ năng phát triển qua các bài tập",
-        // 6 chỉ số cho biểu đồ mạng nhện (từ 0 đến 100)
         radarSkills: [
           { label: "Quản lý dữ liệu", value: 88 },
           { label: "Tìm kiếm &\nchọn lọc", value: 90 },
@@ -396,7 +355,6 @@
           { label: "Ứng dụng AI\ntạo sinh", value: 85 },
           { label: "Liêm chính\nhọc thuật", value: 95 }
         ],
-        // 4 thanh tiến độ năng lực học thuật
         academicSkills: [
           { label: "Tư duy phản biện", value: 88, color: "from-indigo-500 to-violet-500" },
           { label: "Biên tập và kiểm chứng thông tin", value: 90, color: "from-pink-400 to-rose-500" },
@@ -419,9 +377,6 @@
       }
     };
 
-    // =====================================================================
-    // QUẢN LÝ TRẠNG THÁI & DANH SÁCH TRANG
-    // =====================================================================
     const PAGES = [
       { id: "intro", label: "Lời mở đầu", type: "intro" },
       ...PORTFOLIO_DATA.assignments.map(a => ({ id: `bai-${a.id}`, label: a.shortTitle, num: a.id, type: "assignment", data: a })),
@@ -430,12 +385,8 @@
     ];
 
     let currentPageIndex = 0;
-    // Lưu tạm URL file PDF người dùng chọn xem thử trực tiếp từ máy tính
     const localPreviewUrls = {};
 
-    // =====================================================================
-    // TIỆN ÍCH HIỂN THỊ THÔNG BÁO (TOAST)
-    // =====================================================================
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById("toast");
@@ -450,9 +401,6 @@
       }, 3000);
     }
 
-    // =====================================================================
-    // ĐIỀN THÔNG TIN SINH VIÊN VÀO HEADER, SIDEBAR, FOOTER
-    // =====================================================================
     function hydrateStaticInfo() {
       const s = PORTFOLIO_DATA.student;
       document.title = `Digital Portfolio - ${s.name}`;
@@ -473,24 +421,18 @@
       document.getElementById("footer-email").innerHTML = `<i data-lucide="mail" class="w-3 h-3 text-indigo-400"></i> ${s.email}`;
     }
 
-    // =====================================================================
-    // VẼ MỤC LỤC BÊN TRÁI (TIMELINE)
-    // =====================================================================
     function renderNav() {
       const container = document.getElementById("nav-container");
       let html = "";
 
-      // Mục Lời mở đầu
       html += `
         <button type="button" data-index="0" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-serif-title italic text-base text-indigo-900 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === 0 ? 'active' : ''}">
           <span>Lời mở đầu</span>
         </button>
       `;
 
-      // Nhóm tiêu đề Bài tập
       html += `<div class="pt-3 pb-1 px-3.5 font-serif-title italic font-semibold text-base text-indigo-900">Bài tập</div>`;
 
-      // Danh sách timeline 01 -> 06
       html += `<div class="relative pl-5 space-y-1">
         <div class="absolute left-[11px] top-3 bottom-3 w-[1.5px] bg-indigo-200/90 border-l border-dashed border-indigo-300"></div>
       `;
@@ -507,7 +449,6 @@
       });
       html += `</div>`;
 
-      // Mục Tổng quan
       const overviewIdx = PAGES.length - 2;
       html += `
         <button type="button" data-index="${overviewIdx}" class="nav-item w-full text-left mt-2 px-3.5 py-2 rounded-xl font-serif-title italic text-sm text-indigo-800 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === overviewIdx ? 'active' : ''}">
@@ -515,7 +456,6 @@
         </button>
       `;
 
-      // Mục Lời kết
       const conclusionIdx = PAGES.length - 1;
       html += `
         <button type="button" data-index="${conclusionIdx}" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-serif-title italic text-base text-indigo-900 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === conclusionIdx ? 'active' : ''}">
@@ -525,12 +465,10 @@
 
       container.innerHTML = html;
 
-      // Gắn sự kiện click cho các nút mục lục
       container.querySelectorAll(".nav-item").forEach(btn => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.getAttribute("data-index"));
           goToPage(idx);
-          // Tự đóng menu mobile sau khi chọn trang
           if (window.innerWidth < 1024) {
             document.getElementById("sidebar").classList.add("hidden");
           }
@@ -538,9 +476,6 @@
       });
     }
 
-    // =====================================================================
-    // VẼ BIỂU ĐỒ MẠNG NHỆN (RADAR CHART) BẰNG SVG
-    // =====================================================================
     function createRadarChartSVG(skills) {
       const size = 280;
       const cx = size / 2;
@@ -549,7 +484,6 @@
       const levels = 4;
       const angleStep = (Math.PI * 2) / skills.length;
 
-      // Hàm tính tọa độ điểm trên vòng tròn
       const getPoint = (index, ratio) => {
         const angle = -Math.PI / 2 + index * angleStep;
         return [
@@ -558,28 +492,24 @@
         ];
       };
 
-      // Các vòng lưới lục giác nền
       let gridPolygons = "";
       for (let l = 1; l <= levels; l++) {
         const pts = skills.map((_, i) => getPoint(i, l / levels).join(",")).join(" ");
         gridPolygons += `<polygon points="${pts}" fill="none" stroke="#e2e8f0" stroke-width="1" />`;
       }
 
-      // Các đường trục từ tâm ra đỉnh
       let axes = "";
       skills.forEach((_, i) => {
         const [x, y] = getPoint(i, 1);
         axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
       });
 
-      // Vùng dữ liệu chính
       const dataPoints = skills.map((s, i) => getPoint(i, s.value / 100).join(",")).join(" ");
       const dots = skills.map((s, i) => {
         const [x, y] = getPoint(i, s.value / 100);
         return `<circle cx="${x}" cy="${y}" r="3.5" fill="#6366f1" stroke="#fff" stroke-width="1.5" />`;
       }).join("");
 
-      // Nhãn xung quanh
       const labels = skills.map((s, i) => {
         const [x, y] = getPoint(i, 1.32);
         const lines = s.label.split("\n");
@@ -601,9 +531,6 @@
       `;
     }
 
-    // =====================================================================
-    // RENDER NỘI DUNG TỪNG LOẠI TRANG
-    // =====================================================================
     function renderHeaderBlock(subtitle, title, badgeText) {
       return `
         <div class="flex items-start justify-between gap-4 pb-5 border-b border-indigo-100 mb-6">
@@ -650,7 +577,6 @@
     }
 
     function renderAssignmentPage(a) {
-      // Ưu tiên link xem thử từ máy tính nếu người dùng vừa chọn, sau đó đến pdfUrl trong dữ liệu
       const activePdfUrl = localPreviewUrls[a.id] || a.pdfUrl;
       const hasPdf = Boolean(activePdfUrl);
 
@@ -658,7 +584,6 @@
         ${renderHeaderBlock(`Bài thực hành ${a.id}`, a.title, a.badge)}
 
         <div class="space-y-5">
-          <!-- CARD 1: Tóm tắt nội dung bài học -->
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <div class="flex items-center gap-2 mb-3">
               <i data-lucide="book-open-check" class="w-5 h-5 text-indigo-600"></i>
@@ -686,7 +611,6 @@
             </div>
           </div>
 
-          <!-- CARD 2: Khu vực nộp bài thực hành PDF -->
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div class="flex items-center gap-2">
@@ -695,7 +619,6 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
-                <!-- Nút chọn file PDF xem thử ngay trên máy -->
                 <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                   <span>Chọn PDF xem thử</span>
@@ -714,7 +637,6 @@
               </div>
             </div>
 
-            <!-- Khung xem trước PDF -->
             ${hasPdf ? `
               <div class="rounded-2xl overflow-hidden border border-indigo-100 bg-slate-50 shadow-inner">
                 <iframe src="${activePdfUrl}" class="w-full h-[520px] sm:h-[620px]" title="Xem trước PDF bài ${a.id}"></iframe>
@@ -733,7 +655,6 @@
             `}
           </div>
 
-          <!-- CARD 3: Tự đánh giá & Rút kinh nghiệm -->
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <div class="flex items-center gap-2 mb-2.5">
               <i data-lucide="sparkles" class="w-5 h-5 text-emerald-500"></i>
@@ -751,7 +672,6 @@
         ${renderHeaderBlock(d.subtitle, d.title, d.badge)}
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
-          <!-- Biểu đồ mạng nhện -->
           <div class="glass-card rounded-2xl p-6">
             <h2 class="font-serif-title italic text-xl font-bold text-indigo-900 mb-4">Năng lực số</h2>
             <div class="py-2">
@@ -759,7 +679,6 @@
             </div>
           </div>
 
-          <!-- Các thanh tiến độ năng lực học thuật -->
           <div class="glass-card rounded-2xl p-6 flex flex-col justify-center">
             <h2 class="font-serif-title italic text-xl font-bold text-indigo-900 mb-5">Năng lực học thuật và tư duy</h2>
             <div class="space-y-4">
@@ -778,7 +697,6 @@
           </div>
         </div>
 
-        <!-- Danh sách công cụ đã sử dụng -->
         <div class="glass-card rounded-2xl p-6">
           <h2 class="font-serif-title italic text-xl font-bold text-indigo-900 mb-4">Công cụ đã sử dụng</h2>
           <div class="flex flex-wrap gap-2.5">
@@ -820,9 +738,6 @@
       `;
     }
 
-    // =====================================================================
-    // CHUYỂN TRANG & XỬ LÝ FILE PDF XEM THỬ
-    // =====================================================================
     function handleLocalPdfSelect(event, assignmentId) {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -830,7 +745,6 @@
         showToast("Vui lòng chọn đúng tệp định dạng PDF (.pdf) nhé!");
         return;
       }
-      // Thu hồi URL cũ nếu có để tránh tốn bộ nhớ
       if (localPreviewUrls[assignmentId]) {
         URL.revokeObjectURL(localPreviewUrls[assignmentId]);
       }
@@ -843,7 +757,6 @@
       const page = PAGES[currentPageIndex];
       const container = document.getElementById("page-content");
 
-      // Kích hoạt lại hiệu ứng fade mỗi khi đổi trang
       container.classList.remove("page-fade");
       void container.offsetWidth;
       container.classList.add("page-fade");
@@ -858,7 +771,6 @@
         container.innerHTML = renderConclusionPage();
       }
 
-      // Cập nhật thanh điều hướng cuối trang
       document.getElementById("page-indicator").textContent = `Trang ${currentPageIndex + 1} / ${PAGES.length}`;
       document.getElementById("prev-btn").disabled = currentPageIndex === 0;
       document.getElementById("next-btn").disabled = currentPageIndex === PAGES.length - 1;
@@ -874,7 +786,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Khởi chạy ứng dụng
     window.addEventListener("DOMContentLoaded", () => {
       hydrateStaticInfo();
       renderCurrentPage();
@@ -882,7 +793,6 @@
       document.getElementById("prev-btn").addEventListener("click", () => goToPage(currentPageIndex - 1));
       document.getElementById("next-btn").addEventListener("click", () => goToPage(currentPageIndex + 1));
 
-      // Đóng/mở sidebar trên màn hình điện thoại
       const mobileBtn = document.getElementById("mobile-menu-btn");
       const sidebar = document.getElementById("sidebar");
       mobileBtn.addEventListener("click", () => {
