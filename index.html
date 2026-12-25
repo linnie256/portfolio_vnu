@@ -3,255 +3,296 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Portfolio - Lê Khánh Đăng</title>
+  <title>SPACE SOUL-DYSSEY | Digital Portfolio - Lê Khánh Đăng</title>
 
-  <!-- Tải Tailwind CSS -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts hỗ trợ tiếng Việt đẹp mắt -->
+  <!-- Google Fonts: Orbitron (Sci-Fi HUD) + Be Vietnam Pro (Nội dung tiếng Việt sắc nét) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Thư viện icon Lucide -->
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    :root {
+      --bg-space: #070b14;
+      --hud-gold: #f59e0b;
+      --hud-amber: #fbbf24;
+      --hud-copper: #ea580c;
+      --hud-cyan: #22d3ee;
+      --hud-glass: rgba(12, 18, 32, 0.82);
+    }
+
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
-      color: #2f3e38;
-      min-height: 100vh;
-      overflow-x: hidden;
-      /* Nền trời Cam đào - Xanh lục pastel dịu mắt */
-      background:
-        radial-gradient(circle at 12% 18%, rgba(254, 215, 170, 0.85) 0%, transparent 45%),
-        radial-gradient(circle at 88% 12%, rgba(167, 243, 208, 0.85) 0%, transparent 48%),
-        radial-gradient(circle at 80% 85%, rgba(253, 230, 138, 0.68) 0%, transparent 45%),
-        radial-gradient(circle at 18% 82%, rgba(187, 247, 208, 0.78) 0%, transparent 45%),
-        linear-gradient(135deg, #fff7ed 0%, #f0fdf4 52%, #fefce8 100%);
+      color: #e2e8f0;
+      background-color: var(--bg-space);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(234, 88, 12, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.1) 0%, transparent 45%),
+        radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        radial-gradient(rgba(251, 191, 36, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 90px 90px, 140px 140px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 45px 60px;
       background-attachment: fixed;
+      min-height: 100vh;
     }
 
-    .font-serif-title {
-      font-family: 'Playfair Display', serif;
+    .font-hud {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.05em;
     }
 
-    .glass-shell {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 20px 50px rgba(234, 88, 12, 0.08), 0 8px 25px rgba(16, 185, 129, 0.08);
+    /* Khung HUD vát góc kiểu Space Soul-dyssey */
+    .hud-panel {
+      background: var(--hud-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow:
+        0 0 24px rgba(245, 158, 11, 0.08),
+        inset 0 0 18px rgba(251, 191, 36, 0.05);
+      clip-path: polygon(
+        14px 0, calc(100% - 14px) 0,
+        100% 14px, 100% calc(100% - 14px),
+        calc(100% - 14px) 100%, 14px 100%,
+        0 calc(100% - 14px), 0 14px
+      );
+      position: relative;
     }
 
-    .glass-sidebar {
-      background: linear-gradient(180deg, rgba(255, 237, 213, 0.78) 0%, rgba(220, 252, 231, 0.74) 100%);
-      border-right: 1px solid rgba(255, 255, 255, 0.85);
+    .hud-panel-cyan {
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow:
+        0 0 24px rgba(34, 211, 238, 0.08),
+        inset 0 0 18px rgba(34, 211, 238, 0.05);
     }
 
-    .glass-card {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(253, 186, 116, 0.35);
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.05);
+    /* Tiêu đề ánh kim cam - đồng */
+    .text-odyssey {
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 48%, #c2410c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.35));
     }
 
-    .floating-badge {
-      background: radial-gradient(circle at 30% 30%, #fde68a 0%, #fb923c 55%, #ea580c 100%);
-      box-shadow: 0 10px 25px rgba(249, 115, 22, 0.32), inset 0 2px 6px rgba(255, 255, 255, 0.55);
+    .nav-planet {
+      transition: all 0.22s ease;
+      border-left: 2px solid transparent;
+    }
+    .nav-planet:hover {
+      background: rgba(251, 191, 36, 0.1);
+      border-left-color: rgba(34, 211, 238, 0.7);
+    }
+    .nav-planet.active {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0.03) 100%);
+      border-left-color: #fbbf24;
+      color: #fef08a;
+      box-shadow: inset 0 0 12px rgba(245, 158, 11, 0.12);
+    }
+
+    /* Sticky sidebars giống báo điện tử (chỉ cuộn cột giữa) */
+    @media (min-width: 1024px) {
+      .sticky-rail {
+        position: sticky;
+        top: 84px;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+      }
     }
 
     .page-fade {
-      animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: hudFadeIn 0.32s ease forwards;
+    }
+    @keyframes hudFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .timeline-dot {
-      transition: all 0.25s ease;
-    }
-    .nav-item.active .timeline-dot {
-      background: #f97316;
-      box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.22), 0 0 12px rgba(245, 158, 11, 0.65);
-      transform: scale(1.15);
-    }
-    .nav-item:not(.active):hover .timeline-dot {
-      background: #10b981;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
-    }
-
-    .nav-item.active {
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.12);
-      color: #065f46;
-      font-weight: 600;
-    }
-
-    /* Hiệu ứng kim tuyến - sao vàng - hoa hướng dương bay theo chuột */
+    /* Hiệu ứng kim tuyến vàng & sao băng theo chuột */
     .sparkle-particle {
       position: fixed;
       pointer-events: none;
       z-index: 9999;
       user-select: none;
-      will-change: transform, opacity;
-      animation: sparkleFloat var(--dur, 900ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: sparkleFloat var(--dur, 800ms) ease-out forwards;
     }
-
     @keyframes sparkleFloat {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
-      }
-      40% {
-        opacity: 1;
-        transform: translate(calc(-50% + var(--dx) * 0.5), calc(-50% + var(--dy) * 0.5)) scale(1.15) rotate(calc(var(--rot) * 0.5));
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2) rotate(var(--rot));
-      }
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.15) rotate(var(--rot)); }
     }
 
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: rgba(240, 253, 244, 0.6);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(251, 146, 60, 0.55);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(16, 185, 129, 0.7);
-    }
-
-    .progress-fill {
-      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    /* Thanh cuộn vũ trụ */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(7, 11, 20, 0.8); }
+    ::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.45); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.75); }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-200 selection:text-emerald-950">
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/65 border-b border-white/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl bg-white/80 text-emerald-700 hover:bg-emerald-50 transition" aria-label="Mở mục lục">
+  <!-- HEADER CỐ ĐỊNH TRÊN CÙNG -->
+  <header class="sticky top-0 z-40 h-16 bg-[#070b14]/85 backdrop-blur-md border-b border-amber-500/30">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-6 h-full flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded border border-amber-500/40 text-amber-300" aria-label="Mở mục lục">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <span class="font-serif-title italic text-xl sm:text-2xl font-semibold text-emerald-900 tracking-tight">
-          Digital Portfolio <span class="text-base not-italic">🌻</span>
-        </span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-amber-200 shadow-sm text-xs sm:text-sm font-semibold text-emerald-800">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-orange-500"></i>
-          <span id="header-course-badge">VNU1001 • Nhập môn Công nghệ số & AI</span>
+        <div>
+          <div class="font-hud font-bold text-sm sm:text-base text-odyssey leading-none">SPACE SOUL-DYSSEY</div>
+          <div class="text-[10px] tracking-[0.2em] text-cyan-300/90 uppercase mt-0.5">Digital Portfolio • VNU1001</div>
         </div>
-
-        <button id="toggle-sparkle-btn" type="button" title="Bật/tắt hiệu ứng kim tuyến" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100/90 hover:bg-amber-200/90 border border-amber-300 text-amber-900 text-xs font-semibold transition">
-          <span>✨</span>
-          <span class="hidden md:inline">Hiệu ứng: Bật</span>
-        </button>
       </div>
 
-      <div class="hidden sm:block text-right leading-tight">
-        <div id="header-student-name" class="font-serif-title italic font-semibold text-emerald-900 text-sm">Lê Khánh Đăng</div>
-        <div id="header-student-id" class="text-[11px] font-medium text-orange-600 tracking-wide">MSSV: 26040503</div>
+      <div class="hidden md:flex items-center gap-2 px-4 py-1 border border-amber-400/35 bg-amber-500/10 rounded-full text-[11px] font-hud text-amber-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>MISSION ★ START • ALL SYSTEMS READY</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="toggle-sparkle-btn" type="button" class="px-3 py-1.5 rounded border border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 text-xs font-medium transition">
+          ✨ <span class="hidden sm:inline">Stardust: Bật</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
-    <div class="glass-shell rounded-3xl overflow-hidden flex flex-col lg:flex-row min-h-[calc(100vh-8rem)]">
+  <!-- BỐ CỤC 3 CỘT CHUẨN BÁO ĐIỆN TỬ (2 BÊN CỐ ĐỊNH, CHỈ CUỘN CỘT GIỮA) -->
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-5 lg:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <aside id="sidebar" class="glass-sidebar w-full lg:w-[300px] xl:w-[320px] shrink-0 p-5 sm:p-6 flex flex-col gap-6">
-        <div class="text-center border-b border-orange-200/60 pb-3">
-          <p class="text-[11px] uppercase tracking-[0.18em] text-orange-600 font-semibold">Digital Portfolio</p>
-          <p class="font-serif-title italic text-lg font-semibold text-emerald-900 mt-0.5">Bài tập dự án cá nhân</p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 text-center">
-          <div class="w-24 h-28 mx-auto rounded-2xl overflow-hidden border-2 border-white shadow-md bg-gradient-to-br from-orange-100 to-emerald-100 mb-3">
-            <img id="sidebar-avatar" src="" alt="Ảnh đại diện sinh viên" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/240x280/ffedd5/065f46?text=Avatar';">
+      <!-- =============================================================== -->
+      <!-- CỘT TRÁI CỐ ĐỊNH: MISSION STATUS + MỤC LỤC 6 HÀNH TINH          -->
+      <!-- =============================================================== -->
+      <aside id="left-sidebar" class="hidden lg:block lg:col-span-3 sticky-rail space-y-4">
+        <!-- Bảng MISSION STATUS kiểu Permpoon -->
+        <div class="hud-panel p-4">
+          <div class="flex items-center justify-between border-b border-amber-500/25 pb-2 mb-3">
+            <span class="font-hud text-[10px] tracking-widest text-amber-300/90">MISSION STATUS</span>
+            <span class="text-[11px] font-semibold text-emerald-400">Online</span>
           </div>
-          <p class="text-[10px] uppercase tracking-widest text-orange-500 font-semibold">Sinh viên</p>
-          <h2 id="sidebar-student-name" class="font-serif-title italic text-xl font-bold text-emerald-950 mt-0.5"></h2>
-          <p id="sidebar-student-id" class="text-xs font-medium text-orange-600 mt-0.5"></p>
 
-          <div class="mt-3.5 pt-3 border-t border-emerald-100 text-left space-y-1.5 text-xs text-slate-600">
-            <div class="flex gap-1.5">
-              <span class="font-semibold text-emerald-900 shrink-0">Chuyên ngành:</span>
-              <span id="sidebar-major"></span>
+          <div class="grid grid-cols-2 gap-2.5 mb-3">
+            <div class="bg-black/35 border border-amber-500/20 p-2.5 text-center">
+              <div class="text-[9px] text-slate-400 uppercase font-hud">Planets Scanned</div>
+              <div id="hud-planets-scanned" class="font-hud text-lg font-bold text-amber-300 mt-0.5">01 / 06</div>
             </div>
-            <div class="flex gap-1.5">
-              <span class="font-semibold text-emerald-900 shrink-0">Đơn vị:</span>
-              <span id="sidebar-school"></span>
+            <div class="bg-black/35 border border-cyan-500/20 p-2.5 text-center">
+              <div class="text-[9px] text-slate-400 uppercase font-hud">Data Fragments</div>
+              <div id="hud-data-percent" class="font-hud text-lg font-bold text-cyan-300 mt-0.5">17%</div>
             </div>
-            <div class="flex gap-1.5">
-              <span class="font-semibold text-emerald-900 shrink-0">Học phần:</span>
-              <span id="sidebar-course"></span>
-            </div>
-            <div class="flex gap-1.5">
-              <span class="font-semibold text-emerald-900 shrink-0">Mã lớp:</span>
-              <span id="sidebar-class"></span>
-            </div>
+          </div>
+
+          <div class="w-full h-1.5 bg-slate-800 overflow-hidden rounded-full">
+            <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-orange-500 via-amber-400 to-cyan-400 transition-all duration-500" style="width: 17%;"></div>
+          </div>
+          <div class="flex justify-between text-[10px] text-slate-400 mt-1.5 font-hud">
+            <span>SOUL CONNECTION</span>
+            <span class="text-cyan-300">Progressing...</span>
           </div>
         </div>
 
-        <nav class="flex-1" aria-label="Mục lục Portfolio">
-          <div class="flex items-center justify-center gap-2 text-emerald-800 mb-3">
-            <span class="text-orange-400 text-xs">✦</span>
-            <span class="font-serif-title italic font-semibold text-base">Mục lục</span>
-            <span class="text-orange-400 text-xs">✦</span>
+        <!-- Mục lục điều hướng -->
+        <div class="hud-panel p-3.5">
+          <div class="font-hud text-[10px] tracking-widest text-amber-300/90 border-b border-amber-500/25 pb-2 mb-2 px-1">
+            NAVIGATION LOG
           </div>
-
-          <div id="nav-container" class="space-y-1"></div>
-        </nav>
+          <nav id="nav-container" class="space-y-1"></nav>
+        </div>
       </aside>
 
-      <section class="flex-1 flex flex-col bg-white/50 min-w-0">
-        <div id="page-content" class="flex-1 p-5 sm:p-8 lg:p-10 page-fade"></div>
+      <!-- =============================================================== -->
+      <!-- CỘT GIỮA: NỘI DUNG CHÍNH (CUỘN ĐỘC LẬP NHƯ TRANG BÁO LỚN)       -->
+      <!-- =============================================================== -->
+      <main class="lg:col-span-6 min-w-0 space-y-5">
+        <article id="page-content" class="hud-panel p-5 sm:p-7 lg:p-8 page-fade"></article>
 
-        <footer class="px-5 sm:px-8 lg:px-10 py-5 border-t border-emerald-100/80 bg-white/45 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-3">
-            <button id="prev-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-emerald-800 hover:bg-white/90 disabled:opacity-35 disabled:cursor-not-allowed transition">
-              <i data-lucide="chevron-left" class="w-4 h-4"></i>
-              <span>Trang trước</span>
-            </button>
+        <!-- Thanh chuyển trang dưới bài -->
+        <div class="hud-panel px-5 py-3.5 flex items-center justify-between gap-3">
+          <button id="prev-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-amber-200 border border-amber-500/35 hover:bg-amber-500/15 disabled:opacity-30 disabled:cursor-not-allowed transition">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Hành tinh trước</span>
+          </button>
 
-            <span id="page-indicator" class="text-xs sm:text-sm font-medium text-orange-600">Trang 1 / 9</span>
+          <span id="page-indicator" class="font-hud text-xs text-cyan-300">LOG 1 / 9</span>
 
-            <button id="next-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-emerald-800 hover:bg-white/90 disabled:opacity-35 disabled:cursor-not-allowed transition">
-              <span>Trang sau</span>
-              <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
+          <button id="next-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-amber-200 border border-amber-500/35 hover:bg-amber-500/15 disabled:opacity-30 disabled:cursor-not-allowed transition">
+            <span>Hành tinh tiếp</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </main>
+
+      <!-- =============================================================== -->
+      <!-- CỘT PHẢI CỐ ĐỊNH: CREW / HỒ SƠ SINH VIÊN + DATA SYNC            -->
+      <!-- =============================================================== -->
+      <aside class="lg:col-span-3 sticky-rail space-y-4">
+        <div class="hud-panel hud-panel-cyan p-4">
+          <div class="flex items-center justify-between border-b border-cyan-500/25 pb-2 mb-3">
+            <span class="font-hud text-[10px] tracking-widest text-cyan-300">CREW PROFILE</span>
+            <span class="font-hud text-[10px] text-amber-300">No.26040503</span>
           </div>
 
-          <div class="text-center text-[11px] sm:text-xs text-slate-500 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-1">
-            <span id="footer-name" class="font-serif-title italic font-semibold text-emerald-900"></span>
-            <span>•</span>
-            <span id="footer-phone" class="inline-flex items-center gap-1"></span>
-            <span>•</span>
-            <span id="footer-email" class="inline-flex items-center gap-1"></span>
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden border border-cyan-400/50 bg-slate-900">
+              <img id="crew-avatar" src="" alt="Avatar" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/160x160/0f172a/fbbf24?text=CREW';">
+            </div>
+            <div class="min-w-0">
+              <div id="crew-name" class="font-bold text-amber-200 text-base truncate">Lê Khánh Đăng</div>
+              <div class="text-[11px] font-hud text-cyan-300 uppercase mt-0.5">The Data Explorer</div>
+              <div id="crew-mssv" class="text-xs text-slate-400 mt-0.5">MSSV: 26040503</div>
+            </div>
           </div>
-        </footer>
-      </section>
+
+          <div class="space-y-2 text-xs text-slate-300 border-t border-cyan-500/20 pt-3">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Chuyên ngành:</span>
+              <span id="crew-major" class="font-medium text-right text-slate-100"></span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Đơn vị:</span>
+              <span id="crew-school" class="font-medium text-right text-slate-100"></span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Học phần:</span>
+              <span id="crew-course" class="font-hud text-amber-300 text-right"></span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Mã lớp:</span>
+              <span id="crew-class" class="font-medium text-right text-slate-100"></span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Email:</span>
+              <span id="crew-email" class="font-medium text-right text-cyan-300 truncate"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khung DATA SYNC giống Permpoon -->
+        <div class="hud-panel p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <div class="font-hud text-[9px] text-slate-400">DATA SYNC</div>
+              <div class="font-hud text-sm font-bold text-cyan-300">Active • Ready</div>
+            </div>
+            <i data-lucide="radar" class="w-6 h-6 text-amber-400 animate-pulse"></i>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Mỗi bài thực hành được đóng gói thành 1 tệp PDF độc lập và nhúng trực tiếp để tiện đối chiếu, tải xuống.
+          </p>
+        </div>
+      </aside>
+
     </div>
-  </main>
+  </div>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-emerald-900 text-white text-sm shadow-xl">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-300 shrink-0"></i>
+  <!-- Toast thông báo -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 hud-panel text-xs text-amber-200">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
     <span id="toast-message"></span>
   </div>
 
@@ -261,202 +302,171 @@
         name: "Lê Khánh Đăng",
         mssv: "26040503",
         major: "Ngôn ngữ Anh",
-        school: "Trường ĐH Ngoại ngữ, ĐHQGHN",
+        school: "ĐH Ngoại ngữ, ĐHQGHN",
         course: "VNU1001",
-        courseFullName: "VNU1001 • Nhập môn Công nghệ số & AI",
         classCode: "E252XXX",
-        phone: "+84 912 345 678",
         email: "26040503@vnu.edu.vn",
-        avatarUrl: "https://placehold.co/240x280/ffedd5/065f46?text=Anh+cua+ban"
+        avatarUrl: "https://placehold.co/160x160/0f172a/fbbf24?text=LKD"
       },
 
       intro: {
-        badge: "Lời\nmở đầu",
-        subtitle: "Trang giới thiệu",
+        code: "MISSION BRIEFING",
         title: "Lời mở đầu",
+        subtitle: "DESTINATION LOCKED • VNU1001",
         learningGoals: [
-          "Hiểu đúng cách một công cụ AI hoạt động để sử dụng một cách có kiểm soát và hiệu quả.",
+          "Hiểu đúng cách công cụ AI hoạt động để sử dụng chủ động, có kiểm soát và hiệu quả.",
           "Rèn thói quen tổ chức dữ liệu, tệp tin và tra cứu thông tin học thuật có hệ thống.",
-          "Biết đặt ra giới hạn cho bản thân về liêm chính học thuật khi dùng AI trong bài tập.",
-          "Định hướng lâu dài: thành thạo công cụ số phục vụ học tập và công việc nhưng luôn giữ vai trò người chủ động quyết định."
+          "Xây dựng nguyên tắc liêm chính học thuật khi ứng dụng AI vào học tập và nghiên cứu.",
+          "Làm chủ công cụ số như một người đồng hành nhưng luôn giữ quyền quyết định ở bản thân."
         ],
-        portfolioGoals: "Portfolio này được lập ra để lưu trữ gọn gàng các kỹ năng số tôi đã rèn luyện qua sáu bài thực hành học phần VNU1001. Thay vì trình bày dàn trải, mỗi bài tập đều được tóm tắt ngắn gọn các ý chính kèm trực tiếp file PDF bài thực hành hoàn chỉnh để người xem dễ dàng theo dõi, kiểm tra và đánh giá."
+        portfolioGoals: "Digital Portfolio này được thiết kế theo bố cục 3 cột cố định lấy cảm hứng từ giao diện trạm không gian Space Soul-dyssey và các trang báo điện tử. Toàn bộ 6 bài thực hành đều được tóm tắt cô đọng kèm trực tiếp file PDF hoàn chỉnh ở cột giữa để người đọc dễ dàng theo dõi mà không bị trôi mục lục."
       },
 
       assignments: [
         {
           id: "01",
+          planet: "PLANET 01 • DATA BASE",
           shortTitle: "Thao tác cơ bản với tệp tin và thư mục",
           title: "Thao tác cơ bản với tệp tin và thư mục",
-          badge: "Quản lý\ndữ liệu",
-          objective: "Biết cách tổ chức cây thư mục khoa học, đặt tên tệp nhất quán và sao lưu dữ liệu an toàn trong môi trường số.",
+          objective: "Tổ chức cây thư mục khoa học, đặt tên tệp nhất quán và sao lưu dữ liệu an toàn trong môi trường số.",
           summaryPoints: [
-            "Xây dựng cấu trúc cây thư mục học tập cho toàn bộ học kỳ (theo môn học, tuần và loại tài liệu).",
-            "Áp dụng quy tắc đặt tên tệp chuẩn hóa (không dấu, có ngày tháng và số phiên bản) giúp tìm kiếm nhanh chóng.",
-            "Thực hành nén/giải nén tệp, quản lý định dạng (.docx, .pdf, .xlsx) và đồng bộ lên Google Drive."
+            "Xây dựng cấu trúc cây thư mục học tập theo học kỳ, môn học và loại tài liệu.",
+            "Áp dụng quy tắc đặt tên tệp chuẩn hóa (không dấu, ngày tháng, phiên bản).",
+            "Thực hành nén/giải nén tệp, quản lý định dạng và đồng bộ lên Google Drive."
           ],
-          tools: ["Windows Explorer / Finder", "Google Drive", "WinRAR / 7-Zip"],
+          tools: ["Windows Explorer", "Google Drive", "WinRAR"],
           pdfUrl: "./26040503_Lê Khánh Đăng_CNS1.pdf",
-          reflection: "Sau bài thực hành, góc làm việc trên máy tính của mình gọn gàng hơn hẳn, không còn tình trạng tải về để lẫn lộn ở Downloads và mất thời gian tìm lại file bài cũ."
+          reflection: "Góc làm việc trên máy tính gọn gàng hơn hẳn, không còn tình trạng tải file về lẫn lộn mất thời gian tìm lại."
         },
         {
           id: "02",
+          planet: "PLANET 02 • LIGHT CODE",
           shortTitle: "Tìm kiếm và đánh giá thông tin học tập",
           title: "Tìm kiếm và đánh giá thông tin học tập",
-          badge: "Nguồn\ntin cậy",
-          objective: "Vận dụng toán tử tìm kiếm nâng cao, khai thác cơ sở dữ liệu học thuật và đánh giá độ tin cậy theo bộ tiêu chí CRAAP.",
+          objective: "Vận dụng toán tử tìm kiếm nâng cao, khai thác cơ sở dữ liệu học thuật và thẩm định nguồn theo tiêu chí CRAAP.",
           summaryPoints: [
             "Thiết lập bộ từ khóa trọng tâm và áp dụng toán tử Boolean (AND, OR, ngoặc kép, filetype:pdf).",
-            "Tìm kiếm tài liệu từ các nguồn uy tín như Google Scholar, ERIC, ScienceDirect thay vì chỉ đọc blog thông thường.",
-            "Lập bảng thẩm định độ tin cậy (tính cập nhật, mức độ liên quan, tác giả, tính chính xác, mục đích) cho từng nguồn."
+            "Khai thác tài liệu học thuật từ Google Scholar, ERIC và ScienceDirect.",
+            "Lập bảng thẩm định độ tin cậy của từng nguồn trước khi trích dẫn."
           ],
-          tools: ["Google Scholar", "ERIC", "ScienceDirect", "Google Sheets"],
+          tools: ["Google Scholar", "ERIC", "ScienceDirect"],
           pdfUrl: "./26040503_Lê Khánh Đăng_CNS2.pdf",
-          reflection: "Mình đã hình thành thói quen kiểm chứng nguồn gốc và tác giả trước khi trích dẫn bất kỳ số liệu hay luận điểm nào vào bài viết học thuật."
+          reflection: "Đã hình thành thói quen kiểm chứng nguồn gốc, tác giả và năm xuất bản trước khi đưa số liệu vào bài viết."
         },
         {
           id: "03",
-          shortTitle: "Viết prompt hiệu quả cho các tác vụ học tập",
+          planet: "PLANET 03 • PROMPT LAB",
+          shortTitle: "Viết prompt hiệu quả cho tác vụ học tập",
           title: "Viết prompt hiệu quả cho các tác vụ học tập",
-          badge: "Prompt\nAI",
-          objective: "Nắm vững cấu trúc câu lệnh (Role – Context – Task – Format) để giao tiếp rõ ràng và nhận phản hồi chất lượng cao từ AI.",
+          objective: "Nắm vững cấu trúc câu lệnh (Role – Context – Task – Format) để giao tiếp rõ ràng và nhận phản hồi chất lượng từ AI.",
           summaryPoints: [
-            "So sánh kết quả giữa câu lệnh chung chung (zero-shot) và câu lệnh có cấu trúc, ràng buộc rõ ràng.",
-            "Thực hành kỹ thuật iterative prompting (hỏi – phản hồi – tinh chỉnh) để đào sâu kiến thức thay vì chấp nhận ngay đáp án đầu tiên.",
-            "Ứng dụng AI hỗ trợ tóm tắt bài đọc, lập dàn ý thuyết trình và luyện tập từ vựng/ngữ pháp theo trình độ."
+            "So sánh hiệu quả giữa prompt chung chung và prompt có ràng buộc, ngữ cảnh rõ ràng.",
+            "Thực hành kỹ thuật hỏi – phản hồi – tinh chỉnh (iterative prompting) để đào sâu kiến thức.",
+            "Ứng dụng AI tóm tắt tài liệu, lập dàn ý thuyết trình và luyện ngôn ngữ."
           ],
           tools: ["ChatGPT", "Google Gemini", "Claude"],
           pdfUrl: "./26040503_Lê Khánh Đăng_CNS3.pdf",
-          reflection: "Càng mô tả rõ ngữ cảnh và tiêu chí đầu ra, AI càng trả lời sát ý hơn. Việc đặt câu hỏi tốt thực ra giúp mình tư duy mạch lạc hơn rất nhiều."
+          reflection: "Đặt câu hỏi càng rõ ràng thì kết quả càng sát ý, đồng thời giúp bản thân tư duy mạch lạc hơn."
         },
         {
           id: "04",
-          shortTitle: "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
+          planet: "PLANET 04 • CLOUD ORBIT",
+          shortTitle: "Công cụ hợp tác trực tuyến cho dự án nhóm",
           title: "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
-          badge: "Làm việc\nnhóm",
-          objective: "Phối hợp hiệu quả trên nền tảng đám mây, phân công công việc minh bạch và theo dõi tiến độ theo thời gian thực.",
+          objective: "Phối hợp hiệu quả trên nền tảng đám mây, phân công minh bạch và theo dõi tiến độ theo thời gian thực.",
           summaryPoints: [
-            "Tạo không gian làm việc chung trên Google Drive với phân quyền chỉnh sửa/nhận xét phù hợp.",
-            "Sử dụng bảng theo dõi tiến độ trên Google Sheets ghi rõ đầu việc, người phụ trách, hạn chót và trạng thái.",
-            "Thực hành góp ý trực tiếp bằng tính năng Comment/Suggesting trên Google Docs để tránh ghi đè nhầm bài của nhau."
+            "Thiết lập không gian làm việc chung trên Google Drive với phân quyền phù hợp.",
+            "Quản lý tiến độ nhóm trên Google Sheets (đầu việc, phụ trách, hạn chót, trạng thái).",
+            "Góp ý trực tiếp qua tính năng Comment/Suggesting trên Google Docs."
           ],
-          tools: ["Google Docs", "Google Sheets", "Google Drive", "Zalo"],
+          tools: ["Google Docs", "Google Sheets", "Google Drive"],
           pdfUrl: "./26040503_Lê Khánh Đăng_CNS4.pdf",
-          reflection: "Khi mọi thứ được cập nhật trên cùng một file online, nhóm đỡ hẳn cảnh gửi đi gửi lại hàng chục file Word có tên 'final_v2_chot_that'."
+          reflection: "Làm việc trên cùng một tệp online giúp cả nhóm tránh hẳn cảnh gửi đi gửi lại nhiều phiên bản bị nhầm lẫn."
         },
         {
           id: "05",
-          shortTitle: "Lập kế hoạch và sáng tạo nội dung số đa phương tiện",
+          planet: "PLANET 05 • NEON STUDIO",
+          shortTitle: "Sáng tạo nội dung số đa phương tiện",
           title: "Lập kế hoạch và sáng tạo nội dung số đa phương tiện",
-          badge: "Sáng tạo\nsố",
-          objective: "Lên ý tưởng kịch bản, thiết kế ấn phẩm trực quan và kết hợp hài hòa văn bản, hình ảnh, màu sắc để truyền tải thông điệp.",
+          objective: "Lên ý tưởng kịch bản, thiết kế ấn phẩm trực quan và kết hợp hài hòa văn bản, hình ảnh, màu sắc.",
           summaryPoints: [
-            "Xác định đối tượng người xem, thông điệp cốt lõi và bố cục trình bày trước khi bắt tay vào thiết kế.",
-            "Thiết kế slide thuyết trình / infographic đảm bảo tính dễ đọc, tương phản màu sắc tốt và không nhồi nhét chữ.",
-            "Ghi nhận nguồn tài nguyên hình ảnh, biểu tượng hợp lệ và tuân thủ quy tắc bản quyền số."
+            "Xác định đối tượng người xem, thông điệp cốt lõi và bố cục trước khi thiết kế.",
+            "Đảm bảo tính dễ đọc, độ tương phản tốt và không nhồi nhét quá nhiều chữ.",
+            "Tuân thủ quy tắc bản quyền số và ghi nguồn tài nguyên hình ảnh."
           ],
           tools: ["Canva", "PowerPoint", "Google Gemini"],
           pdfUrl: "./26040503_Lê Khánh Đăng_CNS5.pdf",
-          reflection: "Mình học được rằng một sản phẩm đẹp không cần quá nhiều hiệu ứng rối mắt, quan trọng nhất là bố cục rõ ràng và dẫn dắt mắt người xem tự nhiên."
+          reflection: "Một sản phẩm trực quan tốt cần bố cục thoáng và dẫn dắt mắt người xem tự nhiên hơn là nhồi nhiều hiệu ứng."
         },
         {
           id: "06",
-          shortTitle: "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
+          planet: "PLANET 06 • ETHICS CORE",
+          shortTitle: "Sử dụng AI có trách nhiệm",
           title: "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
-          badge: "Đạo đức\nAI",
-          objective: "Nhận diện rủi ro của AI (ảo giác thông tin, đạo văn, thiên lệch) và xây dựng nguyên tắc sử dụng AI minh bạch, liêm chính.",
+          objective: "Nhận diện rủi ro của AI (ảo giác thông tin, đạo văn, thiên lệch) và xây dựng nguyên tắc dùng AI minh bạch.",
           summaryPoints: [
-            "Phân tích các tình huống thực tế về gian lận học thuật khi lạm dụng AI làm thay hoàn toàn bài tập.",
-            "Kiểm chứng chéo thông tin do AI tạo ra với nguồn tài liệu gốc để phát hiện trích dẫn giả hoặc sai lệch.",
-            "Xây dựng cam kết cá nhân về việc minh bạch khi có sử dụng AI hỗ trợ trong quá trình học tập và nghiên cứu."
+            "Phân tích các tình huống thực tế về gian lận học thuật khi lạm dụng AI.",
+            "Kiểm chứng chéo thông tin do AI tạo ra với nguồn tài liệu gốc.",
+            "Xây dựng cam kết cá nhân về tính minh bạch khi sử dụng AI hỗ trợ học tập."
           ],
           tools: ["Google Scholar", "ChatGPT", "Google Docs"],
           pdfUrl: "./26040503_Lê Khánh Đăng_CNS6.pdf",
-          reflection: "AI là một trợ lý học tập tuyệt vời nếu mình dùng nó để mở rộng tư duy và kiểm tra lại hiểu biết, chứ không phải công cụ để chép bài."
+          reflection: "AI là trợ lý hữu ích để mở rộng tư duy khi dùng đúng cách, nhưng không bao giờ thay thế được tư duy của chính mình."
         }
       ],
 
       overview: {
-        badge: "Bài tập\n& kỹ năng",
-        subtitle: "Tổng quan bài tập",
-        title: "Kỹ năng phát triển qua các bài tập",
-        radarSkills: [
-          { label: "Quản lý dữ liệu", value: 88 },
-          { label: "Tìm kiếm &\nchọn lọc", value: 90 },
-          { label: "Prompt\nengineering", value: 86 },
-          { label: "Cộng tác\ntrực tuyến", value: 88 },
-          { label: "Ứng dụng AI\ntạo sinh", value: 85 },
-          { label: "Liêm chính\nhọc thuật", value: 95 }
+        code: "SYSTEM ANALYTICS",
+        title: "Tổng quan năng lực số",
+        skills: [
+          { label: "Quản lý dữ liệu & tệp tin", value: 88 },
+          { label: "Tìm kiếm & thẩm định thông tin", value: 90 },
+          { label: "Kỹ thuật Prompt Engineering", value: 86 },
+          { label: "Cộng tác trực tuyến", value: 88 },
+          { label: "Tư duy phản biện & liêm chính AI", value: 95 }
         ],
-        academicSkills: [
-          { label: "Tư duy phản biện", value: 88, color: "from-orange-400 to-amber-400" },
-          { label: "Biên tập và kiểm chứng thông tin", value: 90, color: "from-emerald-400 to-teal-500" },
-          { label: "Liêm chính học thuật", value: 95, color: "from-lime-500 to-emerald-500" },
-          { label: "Trình bày và tổ chức nội dung", value: 87, color: "from-amber-400 to-orange-500" }
-        ],
-        toolsUsed: [
-          "Windows Explorer / Finder", "Google Drive", "Google Scholar", "ERIC",
-          "ScienceDirect", "ChatGPT", "Google Gemini", "Claude",
-          "Canva", "Google Sheets", "Google Docs", "Zalo"
-        ]
+        tools: ["Windows Explorer", "Google Drive", "Google Scholar", "ERIC", "ScienceDirect", "ChatGPT", "Google Gemini", "Claude", "Canva", "Google Docs", "Google Sheets"]
       },
 
       conclusion: {
-        badge: "Lời kết",
-        subtitle: "Tổng kết học phần",
+        code: "MISSION COMPLETE",
         title: "Lời kết & Định hướng",
-        thankYou: "Hoàn thành Digital Portfolio này là cơ hội để tôi nhìn lại toàn bộ hành trình học tập trong học phần VNU1001. Em xin gửi lời cảm ơn chân thành đến giảng viên đã hướng dẫn tận tình những kỹ năng số thiết thực, giúp em tự tin hơn khi học tập và làm việc trong môi trường đại học.",
-        futurePlan: "Trong thời gian tới, tôi sẽ tiếp tục duy trì thói quen quản lý tệp tin khoa học, kiểm chứng thông tin kỹ lưỡng trước khi trích dẫn và sử dụng AI một cách thông minh, có trách nhiệm để phục vụ tốt nhất cho chuyên ngành của mình."
+        thankYou: "Hoàn thành hành trình 6 bài thực hành VNU1001 giúp tôi nhìn lại rõ ràng sự tiến bộ của bản thân về kỹ năng số. Em xin gửi lời cảm ơn chân thành đến giảng viên đã đồng hành và hướng dẫn tận tình suốt học phần.",
+        futurePlan: "Trong thời gian tới, tôi sẽ tiếp tục duy trì thói quen tổ chức dữ liệu khoa học, kiểm chứng thông tin học thuật cẩn trọng và ứng dụng AI một cách thông minh, có trách nhiệm."
       }
     };
 
     const PAGES = [
-      { id: "intro", label: "Lời mở đầu", type: "intro" },
-      ...PORTFOLIO_DATA.assignments.map(a => ({ id: `bai-${a.id}`, label: a.shortTitle, num: a.id, type: "assignment", data: a })),
-      { id: "overview", label: "Tổng quan", type: "overview" },
-      { id: "conclusion", label: "Lời kết", type: "conclusion" }
+      { id: "intro", label: "Lời mở đầu", code: "BRIEF", type: "intro" },
+      ...PORTFOLIO_DATA.assignments.map(a => ({ id: `bai-${a.id}`, label: a.shortTitle, code: a.id, type: "assignment", data: a })),
+      { id: "overview", label: "Tổng quan kỹ năng", code: "STAT", type: "overview" },
+      { id: "conclusion", label: "Lời kết", code: "END", type: "conclusion" }
     ];
 
     let currentPageIndex = 0;
     const localPreviewUrls = {};
 
-    // =====================================================================
-    // HIỆU ỨNG KIM TUYẾN - SAO VÀNG - HOA HƯỚNG DƯƠNG BAY THEO CHUỘT
-    // =====================================================================
+    // Hiệu ứng bụi sao / kim tuyến vàng theo chuột
     let sparkleEnabled = true;
     let lastSparkleTime = 0;
-    const SPARKLE_ITEMS = ["🌻", "✨", "⭐", "✦", "🌼", "💛"];
-    const SPARKLE_COLORS = ["#facc15", "#fb923c", "#f59e0b", "#34d399", "#fde047"];
+    const SPARKS = ["✦", "⭐", "✨", "·"];
+    const COLORS = ["#fde047", "#fbbf24", "#fb923c", "#22d3ee"];
 
     function spawnSparkle(x, y) {
       const el = document.createElement("span");
       el.className = "sparkle-particle";
-
-      const useEmoji = Math.random() < 0.65;
-      if (useEmoji) {
-        el.textContent = SPARKLE_ITEMS[Math.floor(Math.random() * SPARKLE_ITEMS.length)];
-        el.style.fontSize = `${Math.floor(Math.random() * 10) + 12}px`;
-      } else {
-        el.textContent = "●";
-        el.style.fontSize = `${Math.floor(Math.random() * 6) + 5}px`;
-        el.style.color = SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
-        el.style.textShadow = `0 0 8px ${el.style.color}`;
-      }
-
-      const dx = (Math.random() - 0.5) * 60;
-      const dy = Math.random() * -45 - 10;
-      const rot = (Math.random() - 0.5) * 180;
-      const dur = 650 + Math.random() * 500;
-
+      el.textContent = SPARKS[Math.floor(Math.random() * SPARKS.length)];
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
-      el.style.setProperty("--dx", `${dx}px`);
-      el.style.setProperty("--dy", `${dy}px`);
-      el.style.setProperty("--rot", `${rot}deg`);
-      el.style.setProperty("--dur", `${dur}ms`);
-
+      el.style.fontSize = `${Math.floor(Math.random() * 8) + 9}px`;
+      el.style.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      el.style.textShadow = `0 0 8px ${el.style.color}`;
+      el.style.setProperty("--dx", `${(Math.random() - 0.5) * 48}px`);
+      el.style.setProperty("--dy", `${Math.random() * -36 - 8}px`);
+      el.style.setProperty("--rot", `${(Math.random() - 0.5) * 160}deg`);
+      el.style.setProperty("--dur", `${550 + Math.random() * 400}ms`);
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), dur + 50);
+      setTimeout(() => el.remove(), 1000);
     }
 
     document.addEventListener("mousemove", (e) => {
@@ -467,290 +477,131 @@
       spawnSparkle(e.clientX, e.clientY);
     });
 
-    document.addEventListener("click", (e) => {
-      if (!sparkleEnabled) return;
-      for (let i = 0; i < 6; i++) {
-        setTimeout(() => {
-          spawnSparkle(
-            e.clientX + (Math.random() - 0.5) * 20,
-            e.clientY + (Math.random() - 0.5) * 20
-          );
-        }, i * 30);
-      }
-    });
-
-    let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      const msgEl = document.getElementById("toast-message");
-      msgEl.textContent = message;
-      toast.classList.remove("hidden");
-      toast.classList.add("flex");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-        toast.classList.remove("flex");
-      }, 3000);
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      t.classList.remove("hidden");
+      t.classList.add("flex");
+      setTimeout(() => { t.classList.add("hidden"); t.classList.remove("flex"); }, 2800);
     }
 
-    function hydrateStaticInfo() {
+    function hydrateCrew() {
       const s = PORTFOLIO_DATA.student;
-      document.title = `Digital Portfolio - ${s.name}`;
-      document.getElementById("header-course-badge").textContent = s.courseFullName;
-      document.getElementById("header-student-name").textContent = s.name;
-      document.getElementById("header-student-id").textContent = `MSSV: ${s.mssv}`;
-
-      document.getElementById("sidebar-avatar").src = s.avatarUrl;
-      document.getElementById("sidebar-student-name").textContent = s.name;
-      document.getElementById("sidebar-student-id").textContent = `MSSV ${s.mssv}`;
-      document.getElementById("sidebar-major").textContent = s.major;
-      document.getElementById("sidebar-school").textContent = s.school;
-      document.getElementById("sidebar-course").textContent = s.course;
-      document.getElementById("sidebar-class").textContent = s.classCode;
-
-      document.getElementById("footer-name").textContent = s.name;
-      document.getElementById("footer-phone").innerHTML = `<i data-lucide="phone" class="w-3 h-3 text-orange-400"></i> ${s.phone}`;
-      document.getElementById("footer-email").innerHTML = `<i data-lucide="mail" class="w-3 h-3 text-emerald-500"></i> ${s.email}`;
+      document.getElementById("crew-avatar").src = s.avatarUrl;
+      document.getElementById("crew-name").textContent = s.name;
+      document.getElementById("crew-mssv").textContent = `MSSV: ${s.mssv}`;
+      document.getElementById("crew-major").textContent = s.major;
+      document.getElementById("crew-school").textContent = s.school;
+      document.getElementById("crew-course").textContent = s.course;
+      document.getElementById("crew-class").textContent = s.classCode;
+      document.getElementById("crew-email").textContent = s.email;
     }
 
     function renderNav() {
       const container = document.getElementById("nav-container");
-      let html = "";
-
-      html += `
-        <button type="button" data-index="0" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-serif-title italic text-base text-emerald-950 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === 0 ? 'active' : ''}">
-          <span>Lời mở đầu</span>
+      container.innerHTML = PAGES.map((p, idx) => `
+        <button type="button" data-index="${idx}" class="nav-planet w-full text-left px-3 py-2 text-xs leading-snug text-slate-300 flex items-center gap-2.5 ${idx === currentPageIndex ? 'active' : ''}">
+          <span class="font-hud text-[10px] text-amber-400 shrink-0 w-9">${p.code}</span>
+          <span class="truncate">${p.label}</span>
         </button>
-      `;
+      `).join("");
 
-      html += `<div class="pt-3 pb-1 px-3.5 font-serif-title italic font-semibold text-base text-emerald-950">Bài tập</div>`;
-
-      html += `<div class="relative pl-5 space-y-1">
-        <div class="absolute left-[11px] top-3 bottom-3 w-[1.5px] bg-orange-200 border-l border-dashed border-orange-300"></div>
-      `;
-      PORTFOLIO_DATA.assignments.forEach((a, i) => {
-        const pageIdx = i + 1;
-        const isActive = currentPageIndex === pageIdx;
-        html += `
-          <button type="button" data-index="${pageIdx}" class="nav-item relative w-full text-left px-2.5 py-2 rounded-xl text-xs leading-snug text-emerald-950/90 hover:bg-white/60 transition flex items-start gap-2.5 ${isActive ? 'active' : ''}">
-            <span class="timeline-dot absolute -left-[14px] top-3 w-2.5 h-2.5 rounded-full bg-emerald-300 border-2 border-white"></span>
-            <span class="font-semibold text-orange-500 shrink-0">${a.id}</span>
-            <span class="font-serif-title italic text-[13px]">${a.shortTitle}</span>
-          </button>
-        `;
-      });
-      html += `</div>`;
-
-      const overviewIdx = PAGES.length - 2;
-      html += `
-        <button type="button" data-index="${overviewIdx}" class="nav-item w-full text-left mt-2 px-3.5 py-2 rounded-xl font-serif-title italic text-sm text-emerald-900 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === overviewIdx ? 'active' : ''}">
-          <span>Tổng quan</span>
-        </button>
-      `;
-
-      const conclusionIdx = PAGES.length - 1;
-      html += `
-        <button type="button" data-index="${conclusionIdx}" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-serif-title italic text-base text-emerald-950 hover:bg-white/60 transition flex items-center gap-2 ${currentPageIndex === conclusionIdx ? 'active' : ''}">
-          <span>Lời kết</span>
-        </button>
-      `;
-
-      container.innerHTML = html;
-
-      container.querySelectorAll(".nav-item").forEach(btn => {
+      container.querySelectorAll(".nav-planet").forEach(btn => {
         btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-index"));
-          goToPage(idx);
+          goToPage(Number(btn.getAttribute("data-index")));
           if (window.innerWidth < 1024) {
-            document.getElementById("sidebar").classList.add("hidden");
+            document.getElementById("left-sidebar").classList.add("hidden");
           }
         });
       });
     }
 
-    function createRadarChartSVG(skills) {
-      const size = 280;
-      const cx = size / 2;
-      const cy = size / 2;
-      const maxR = 88;
-      const levels = 4;
-      const angleStep = (Math.PI * 2) / skills.length;
-
-      const getPoint = (index, ratio) => {
-        const angle = -Math.PI / 2 + index * angleStep;
-        return [
-          cx + Math.cos(angle) * maxR * ratio,
-          cy + Math.sin(angle) * maxR * ratio
-        ];
-      };
-
-      let gridPolygons = "";
-      for (let l = 1; l <= levels; l++) {
-        const pts = skills.map((_, i) => getPoint(i, l / levels).join(",")).join(" ");
-        gridPolygons += `<polygon points="${pts}" fill="none" stroke="#d1fae5" stroke-width="1" />`;
-      }
-
-      let axes = "";
-      skills.forEach((_, i) => {
-        const [x, y] = getPoint(i, 1);
-        axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#d1fae5" stroke-width="1" />`;
-      });
-
-      const dataPoints = skills.map((s, i) => getPoint(i, s.value / 100).join(",")).join(" ");
-      const dots = skills.map((s, i) => {
-        const [x, y] = getPoint(i, s.value / 100);
-        return `<circle cx="${x}" cy="${y}" r="3.5" fill="#f97316" stroke="#fff" stroke-width="1.5" />`;
-      }).join("");
-
-      const labels = skills.map((s, i) => {
-        const [x, y] = getPoint(i, 1.32);
-        const lines = s.label.split("\n");
-        const anchor = x < cx - 15 ? "end" : (x > cx + 15 ? "start" : "middle");
-        const tspans = lines.map((line, li) =>
-          `<tspan x="${x}" dy="${li === 0 ? 0 : 12}">${line}</tspan>`
-        ).join("");
-        return `<text x="${x}" y="${y - (lines.length - 1) * 5}" text-anchor="${anchor}" fill="#334155" font-size="10.5" font-weight="500">${tspans}</text>`;
-      }).join("");
-
-      return `
-        <svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[300px] h-auto mx-auto overflow-visible">
-          ${gridPolygons}
-          ${axes}
-          <polygon points="${dataPoints}" fill="rgba(251, 146, 60, 0.24)" stroke="#f97316" stroke-width="2" />
-          ${dots}
-          ${labels}
-        </svg>
-      `;
-    }
-
-    function renderHeaderBlock(subtitle, title, badgeText) {
-      return `
-        <div class="flex items-start justify-between gap-4 pb-5 border-b border-orange-100 mb-6">
-          <div>
-            <p class="text-xs font-semibold text-orange-500 tracking-wide mb-1">${subtitle}</p>
-            <h1 class="font-serif-title italic text-2xl sm:text-4xl font-bold text-emerald-950 leading-tight">${title}</h1>
-          </div>
-          <div class="floating-badge w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0 flex items-center justify-center text-center p-2">
-            <span class="text-[10px] sm:text-[11px] font-bold text-white leading-tight whitespace-pre-line">${badgeText}</span>
-          </div>
-        </div>
-      `;
+    function updateMissionHud() {
+      const scanned = currentPageIndex >= 1 && currentPageIndex <= 6
+        ? currentPageIndex
+        : (currentPageIndex > 6 ? 6 : 0);
+      const pct = Math.round((scanned / 6) * 100);
+      document.getElementById("hud-planets-scanned").textContent = `0${scanned} / 06`;
+      document.getElementById("hud-data-percent").textContent = `${pct}%`;
+      document.getElementById("hud-progress-bar").style.width = `${Math.max(pct, 8)}%`;
     }
 
     function renderIntroPage() {
       const d = PORTFOLIO_DATA.intro;
       return `
-        ${renderHeaderBlock(d.subtitle, d.title, d.badge)}
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="glass-card rounded-2xl p-6">
-            <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-4">Mục tiêu học tập và định hướng</h2>
-            <ul class="space-y-3 text-sm text-slate-600 leading-relaxed">
-              ${d.learningGoals.map(goal => `
-                <li class="flex items-start gap-2.5 pb-3 border-b border-dashed border-orange-100 last:border-none last:pb-0">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0"></span>
-                  <span>${goal}</span>
-                </li>
-              `).join("")}
-            </ul>
-          </div>
+        <div class="border-b border-amber-500/25 pb-4 mb-6">
+          <div class="font-hud text-[10px] text-cyan-300 tracking-widest mb-1.5">${d.code}</div>
+          <h1 class="font-hud text-2xl sm:text-3xl font-bold text-odyssey">${d.title}</h1>
+          <p class="text-xs text-slate-400 mt-1.5">${d.subtitle}</p>
+        </div>
 
-          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-4">Mục tiêu của portfolio</h2>
-              <p class="text-sm text-slate-600 leading-relaxed">${d.portfolioGoals}</p>
-            </div>
-            <div class="mt-6 p-4 rounded-xl bg-emerald-50/80 border border-emerald-100 text-xs text-emerald-900 flex items-start gap-2.5">
-              <i data-lucide="info" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-              <span>Cấu trúc mỗi bài tập được tối giản gồm: <strong>Tóm tắt nhanh</strong>, <strong>Bản PDF thực hành trực tiếp</strong> và <strong>Tự đánh giá</strong> để giảng viên tiện theo dõi nhất.</span>
-            </div>
-          </div>
+        <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">${d.portfolioGoals}</p>
+
+        <div class="bg-black/35 border border-amber-500/25 p-5">
+          <h2 class="font-hud text-xs text-amber-300 tracking-wider mb-3.5">MỤC TIÊU HỌC TẬP</h2>
+          <ul class="space-y-3 text-sm text-slate-300">
+            ${d.learningGoals.map(g => `
+              <li class="flex items-start gap-2.5 leading-relaxed">
+                <span class="text-cyan-400 font-bold mt-0.5">▹</span>
+                <span>${g}</span>
+              </li>
+            `).join("")}
+          </ul>
         </div>
       `;
     }
 
     function renderAssignmentPage(a) {
-      const activePdfUrl = localPreviewUrls[a.id] || a.pdfUrl;
-      const hasPdf = Boolean(activePdfUrl);
-
+      const activePdf = localPreviewUrls[a.id] || a.pdfUrl;
       return `
-        ${renderHeaderBlock(`Bài thực hành ${a.id}`, a.title, a.badge)}
+        <div class="border-b border-amber-500/25 pb-4 mb-6">
+          <div class="font-hud text-[10px] text-cyan-300 tracking-widest mb-1.5">${a.planet}</div>
+          <h1 class="text-xl sm:text-3xl font-bold text-odyssey leading-snug">${a.title}</h1>
+        </div>
 
-        <div class="space-y-5">
-          <div class="glass-card rounded-2xl p-5 sm:p-6">
-            <div class="flex items-center gap-2 mb-3">
-              <i data-lucide="book-open-check" class="w-5 h-5 text-emerald-600"></i>
-              <h2 class="font-serif-title italic text-lg sm:text-xl font-bold text-emerald-900">I. Tóm tắt nội dung bài học</h2>
-            </div>
-
-            <p class="text-sm text-slate-700 bg-orange-50/75 border border-orange-100 rounded-xl p-3.5 mb-4">
-              <strong class="text-emerald-950">Mục tiêu:</strong> ${a.objective}
+        <div class="space-y-6">
+          <!-- I. Tóm tắt -->
+          <section class="bg-black/35 border border-amber-500/25 p-5">
+            <h2 class="font-hud text-xs text-amber-300 tracking-wider mb-3">I. TÓM TẮT NỘI DUNG BÀI HỌC</h2>
+            <p class="text-sm text-amber-100/95 bg-amber-500/10 border-l-2 border-amber-400 pl-3.5 py-2 mb-4">
+              <strong>Mục tiêu:</strong> ${a.objective}
             </p>
-
-            <ul class="space-y-2 text-sm text-slate-600 mb-4">
+            <ul class="space-y-2 text-sm text-slate-300 mb-4">
               ${a.summaryPoints.map(pt => `
-                <li class="flex items-start gap-2.5 leading-relaxed">
-                  <i data-lucide="check" class="w-4 h-4 text-orange-500 shrink-0 mt-0.5"></i>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
                   <span>${pt}</span>
                 </li>
               `).join("")}
             </ul>
-
-            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
-              <span class="text-xs font-semibold text-slate-500 mr-1">Công cụ:</span>
-              ${a.tools.map(tool => `
-                <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-100">${tool}</span>
-              `).join("")}
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+              ${a.tools.map(t => `<span class="px-2.5 py-1 text-[11px] bg-cyan-500/10 border border-cyan-400/35 text-cyan-200">${t}</span>`).join("")}
             </div>
-          </div>
+          </section>
 
-          <div class="glass-card rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-              <div class="flex items-center gap-2">
-                <i data-lucide="file-text" class="w-5 h-5 text-orange-500"></i>
-                <h2 class="font-serif-title italic text-lg sm:text-xl font-bold text-emerald-900">II. Bài thực hành (PDF)</h2>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-orange-200 text-orange-700 hover:bg-orange-50 transition">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>Chọn PDF xem thử</span>
-                  <input type="file" accept="application/pdf" class="hidden" onchange="handleLocalPdfSelect(event, '${a.id}')">
-                </label>
-
-                <a href="${hasPdf ? activePdfUrl : '#'}" ${hasPdf ? 'target="_blank" rel="noopener"' : 'onclick="event.preventDefault(); showToast(\'Chưa gắn link PDF cho bài này!\');"'} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                  <span>Mở ở tab mới</span>
+          <!-- II. PDF viewer -->
+          <section class="bg-black/35 border border-cyan-500/30 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
+              <h2 class="font-hud text-xs text-cyan-300 tracking-wider">II. DỮ LIỆU THỰC HÀNH (PDF)</h2>
+              <div class="flex flex-wrap gap-2">
+                <a href="${activePdf}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 transition">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Mở tab mới
                 </a>
-
-                <a href="${hasPdf ? activePdfUrl : '#'}" ${hasPdf ? `download="Bai-thuc-hanh-${a.id}.pdf"` : 'onclick="event.preventDefault(); showToast(\'Chưa gắn link PDF để tải xuống!\');"'} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-500 text-white hover:bg-orange-600 shadow-sm transition">
-                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                  <span>Tải xuống PDF</span>
+                <a href="${activePdf}" download class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Tải PDF
                 </a>
               </div>
             </div>
-
-            ${hasPdf ? `
-              <div class="rounded-2xl overflow-hidden border border-orange-100 bg-slate-50 shadow-inner">
-                <iframe src="${activePdfUrl}" class="w-full h-[520px] sm:h-[620px]" title="Xem trước PDF bài ${a.id}"></iframe>
-              </div>
-              ${localPreviewUrls[a.id] ? `<p class="text-[11px] text-emerald-600 mt-2 flex items-center gap-1"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Đang xem thử file PDF từ máy của bạn.</p>` : ''}
-            ` : `
-              <div class="rounded-2xl border-2 border-dashed border-orange-200 bg-gradient-to-br from-orange-50/70 via-white to-emerald-50/70 p-8 sm:p-12 text-center">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-3">
-                  <i data-lucide="file-up" class="w-7 h-7"></i>
-                </div>
-                <h3 class="font-semibold text-emerald-950 text-base mb-1.5">Khung xem trước file PDF bài thực hành ${a.id}</h3>
-              </div>
-            `}
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 sm:p-6">
-            <div class="flex items-center gap-2 mb-2.5">
-              <i data-lucide="sparkles" class="w-5 h-5 text-amber-500"></i>
-              <h2 class="font-serif-title italic text-lg font-bold text-emerald-900">III. Tự đánh giá & Rút kinh nghiệm</h2>
+            <div class="border border-white/15 bg-slate-950 overflow-hidden">
+              <iframe src="${activePdf}" class="w-full h-[540px] sm:h-[640px]" title="PDF Bài ${a.id}"></iframe>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed italic">"${a.reflection}"</p>
-          </div>
+          </section>
+
+          <!-- III. Tự đánh giá -->
+          <section class="bg-black/35 border border-amber-500/20 p-5">
+            <h2 class="font-hud text-xs text-amber-300 tracking-wider mb-2">III. TỰ ĐÁNH GIÁ & RÚT KINH NGHIỆM</h2>
+            <p class="text-sm text-slate-300 italic leading-relaxed">"${a.reflection}"</p>
+          </section>
         </div>
       `;
     }
@@ -758,40 +609,29 @@
     function renderOverviewPage() {
       const d = PORTFOLIO_DATA.overview;
       return `
-        ${renderHeaderBlock(d.subtitle, d.title, d.badge)}
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
-          <div class="glass-card rounded-2xl p-6">
-            <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-4">Năng lực số</h2>
-            <div class="py-2">
-              ${createRadarChartSVG(d.radarSkills)}
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-6 flex flex-col justify-center">
-            <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-5">Năng lực học thuật và tư duy</h2>
-            <div class="space-y-4">
-              ${d.academicSkills.map(skill => `
-                <div>
-                  <div class="flex justify-between items-center text-xs sm:text-sm font-medium text-slate-700 mb-1.5">
-                    <span>${skill.label}</span>
-                    <span class="font-semibold text-emerald-700">${skill.value}%</span>
-                  </div>
-                  <div class="w-full h-2.5 rounded-full bg-emerald-100/80 overflow-hidden">
-                    <div class="progress-fill h-full rounded-full bg-gradient-to-r ${skill.color}" style="width: ${skill.value}%;"></div>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          </div>
+        <div class="border-b border-amber-500/25 pb-4 mb-6">
+          <div class="font-hud text-[10px] text-cyan-300 tracking-widest mb-1.5">${d.code}</div>
+          <h1 class="font-hud text-2xl sm:text-3xl font-bold text-odyssey">${d.title}</h1>
         </div>
 
-        <div class="glass-card rounded-2xl p-6">
-          <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-4">Công cụ đã sử dụng</h2>
-          <div class="flex flex-wrap gap-2.5">
-            ${d.toolsUsed.map(tool => `
-              <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-orange-100 text-emerald-800 shadow-sm hover:border-orange-300 transition">${tool}</span>
-            `).join("")}
+        <div class="space-y-5 mb-6">
+          ${d.skills.map(s => `
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                <span class="text-slate-200">${s.label}</span>
+                <span class="font-hud text-amber-300">${s.value}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-800/90 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-orange-500 via-amber-400 to-cyan-400" style="width:${s.value}%"></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="bg-black/35 border border-cyan-500/25 p-5">
+          <h2 class="font-hud text-xs text-cyan-300 tracking-wider mb-3">CÔNG CỤ ĐÃ TÍCH HỢP</h2>
+          <div class="flex flex-wrap gap-2">
+            ${d.tools.map(t => `<span class="px-3 py-1 text-xs bg-amber-500/10 border border-amber-400/35 text-amber-200">${t}</span>`).join("")}
           </div>
         </div>
       `;
@@ -799,105 +639,65 @@
 
     function renderConclusionPage() {
       const d = PORTFOLIO_DATA.conclusion;
-      const s = PORTFOLIO_DATA.student;
       return `
-        ${renderHeaderBlock(d.subtitle, d.title, d.badge)}
-        <div class="space-y-5">
-          <div class="glass-card rounded-2xl p-6 sm:p-7">
-            <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-3">Lời cảm ơn</h2>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">${d.thankYou}</p>
-            <h2 class="font-serif-title italic text-xl font-bold text-emerald-900 mb-3">Định hướng sau môn học</h2>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${d.futurePlan}</p>
-          </div>
+        <div class="border-b border-amber-500/25 pb-4 mb-6">
+          <div class="font-hud text-[10px] text-cyan-300 tracking-widest mb-1.5">${d.code}</div>
+          <h1 class="font-hud text-2xl sm:text-3xl font-bold text-odyssey">${d.title}</h1>
+        </div>
 
-          <div class="glass-card rounded-2xl p-6 bg-gradient-to-r from-orange-50/90 to-emerald-50/90">
-            <h3 class="font-serif-title italic text-lg font-bold text-emerald-900 mb-3">Thông tin liên hệ</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
-              <div class="flex items-center gap-2.5 bg-white/85 rounded-xl p-3 border border-orange-100">
-                <i data-lucide="user" class="w-4 h-4 text-orange-500"></i>
-                <span>${s.name} (${s.mssv})</span>
-              </div>
-              <div class="flex items-center gap-2.5 bg-white/85 rounded-xl p-3 border border-emerald-100">
-                <i data-lucide="mail" class="w-4 h-4 text-emerald-600"></i>
-                <span>${s.email}</span>
-              </div>
-            </div>
-          </div>
+        <div class="space-y-5 text-sm sm:text-base text-slate-200 leading-relaxed">
+          <p>${d.thankYou}</p>
+          <p>${d.futurePlan}</p>
         </div>
       `;
     }
 
-    function handleLocalPdfSelect(event, assignmentId) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      if (file.type !== "application/pdf") {
-        showToast("Vui lòng chọn đúng tệp định dạng PDF (.pdf) nhé!");
-        return;
-      }
-      if (localPreviewUrls[assignmentId]) {
-        URL.revokeObjectURL(localPreviewUrls[assignmentId]);
-      }
-      localPreviewUrls[assignmentId] = URL.createObjectURL(file);
-      showToast(`Đã tải xem thử: ${file.name}`);
-      renderCurrentPage();
-    }
-
     function renderCurrentPage() {
-      const page = PAGES[currentPageIndex];
-      const container = document.getElementById("page-content");
+      const p = PAGES[currentPageIndex];
+      const box = document.getElementById("page-content");
+      box.classList.remove("page-fade");
+      void box.offsetWidth;
+      box.classList.add("page-fade");
 
-      container.classList.remove("page-fade");
-      void container.offsetWidth;
-      container.classList.add("page-fade");
+      if (p.type === "intro") box.innerHTML = renderIntroPage();
+      else if (p.type === "assignment") box.innerHTML = renderAssignmentPage(p.data);
+      else if (p.type === "overview") box.innerHTML = renderOverviewPage();
+      else box.innerHTML = renderConclusionPage();
 
-      if (page.type === "intro") {
-        container.innerHTML = renderIntroPage();
-      } else if (page.type === "assignment") {
-        container.innerHTML = renderAssignmentPage(page.data);
-      } else if (page.type === "overview") {
-        container.innerHTML = renderOverviewPage();
-      } else if (page.type === "conclusion") {
-        container.innerHTML = renderConclusionPage();
-      }
-
-      document.getElementById("page-indicator").textContent = `Trang ${currentPageIndex + 1} / ${PAGES.length}`;
+      document.getElementById("page-indicator").textContent = `LOG ${currentPageIndex + 1} / ${PAGES.length}`;
       document.getElementById("prev-btn").disabled = currentPageIndex === 0;
       document.getElementById("next-btn").disabled = currentPageIndex === PAGES.length - 1;
 
       renderNav();
+      updateMissionHud();
       lucide.createIcons();
     }
 
-    function goToPage(index) {
-      if (index < 0 || index >= PAGES.length) return;
-      currentPageIndex = index;
+    function goToPage(idx) {
+      if (idx < 0 || idx >= PAGES.length) return;
+      currentPageIndex = idx;
       renderCurrentPage();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      hydrateStaticInfo();
+      hydrateCrew();
       renderCurrentPage();
 
       document.getElementById("prev-btn").addEventListener("click", () => goToPage(currentPageIndex - 1));
       document.getElementById("next-btn").addEventListener("click", () => goToPage(currentPageIndex + 1));
 
-      const toggleBtn = document.getElementById("toggle-sparkle-btn");
-      toggleBtn.addEventListener("click", () => {
-        sparkleEnabled = !sparkleEnabled;
-        const label = toggleBtn.querySelector("span:last-child");
-        if (label) label.textContent = sparkleEnabled ? "Hiệu ứng: Bật" : "Hiệu ứng: Tắt";
-        showToast(sparkleEnabled ? "Đã bật kim tuyến & hướng dương 🌻" : "Đã tắt hiệu ứng chuột");
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        document.getElementById("left-sidebar").classList.toggle("hidden");
       });
 
-      const mobileBtn = document.getElementById("mobile-menu-btn");
-      const sidebar = document.getElementById("sidebar");
-      mobileBtn.addEventListener("click", () => {
-        sidebar.classList.toggle("hidden");
+      const spBtn = document.getElementById("toggle-sparkle-btn");
+      spBtn.addEventListener("click", () => {
+        sparkleEnabled = !sparkleEnabled;
+        const lbl = spBtn.querySelector("span");
+        if (lbl) lbl.textContent = sparkleEnabled ? "Stardust: Bật" : "Stardust: Tắt";
+        showToast(sparkleEnabled ? "Đã bật hiệu ứng kim tuyến vàng ✨" : "Đã tắt hiệu ứng chuột");
       });
-      if (window.innerWidth < 1024) {
-        sidebar.classList.add("hidden");
-      }
     });
   </script>
 </body>
